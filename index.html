@@ -77,7 +77,6 @@ h2{font-size:26px;margin-bottom:24px}
 
 .hero h1{font-size:clamp(38px,6.4vw,92px);max-width:13ch}.hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.text-link{color:var(--ink);font-weight:500;text-underline-offset:6px}.showcase{background:rgba(240,248,255,.95);border-radius:44px;margin:0 24px;padding:90px clamp(20px,5vw,70px);min-height:0;box-shadow:0 30px 80px #10304f20}.eyebrow{color:#bd351c;font-size:14px;text-transform:uppercase;letter-spacing:.12em;font-weight:500}.showcase h2{max-width:23ch;margin-bottom:24px}.section-intro{max-width:60ch;color:var(--muted);margin:0 0 48px;font-size:20px}.case{overflow:hidden;border-radius:26px;background:#fff;box-shadow:0 16px 0 #d7e5f2,0 28px 45px #10304f18;border:1px solid #dce9f5}.featured{display:grid;grid-template-columns:1.1fr 1fr;margin-bottom:44px}.case-image{display:block;background:#d5e6f6;overflow:hidden}.case-image img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .4s}.case-image:hover img{transform:scale(1.025)}.case-copy{padding:36px}.case h3{font:500 clamp(24px,3vw,36px)/1.2 Unbounded,sans-serif;margin:14px 0 20px}.case p{color:var(--muted)}.case .tag{color:#a02b17;font-size:14px;font-weight:500}.case-lead{font-size:20px}.case dl{margin:26px 0 30px}.case dt{font-weight:600;margin:16px 0 5px}.case dd{margin:0;color:var(--muted)}.case-pair{display:grid;grid-template-columns:1fr 1fr;gap:32px}.case-pair .case-image{aspect-ratio:3/2}.case-pair h3{font-size:25px}.process{margin-top:80px;border-top:1px solid #b8cddd;padding-top:32px}.process h3{font:500 25px/1.4 Unbounded,sans-serif}.process>div{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.process strong{display:block;color:var(--ink);margin-bottom:12px}.process p{color:var(--muted)}#skills,#services{min-height:0;padding-top:90px;padding-bottom:90px}@media(max-width:800px){.featured{grid-template-columns:1fr}.showcase{margin:0 10px;padding:48px 18px;border-radius:28px}.case-copy{padding:24px}.case-pair,.process>div{grid-template-columns:1fr}.hero h1{font-size:clamp(32px,8vw,54px)}.section-intro{font-size:17px}.process{margin-top:60px}.case-pair{gap:36px}}@media(prefers-reduced-motion:reduce){.case-image img{transition:none}}
 .globe-embed{display:block;margin-bottom:44px}.globe-embed .case-copy{padding:28px 36px 22px}.globe-embed .case-copy h3{margin-bottom:10px}.globe-embed .case-copy p{margin:0 0 8px}.globe-embed iframe{display:block;width:100%;height:min(72vw,680px);min-height:520px;border:0;background:#07132d}@media(max-width:800px){.globe-embed .case-copy{padding:24px}.globe-embed iframe{height:72svh;min-height:440px}}
-.globe-preview{position:relative;display:grid;place-items:center;height:min(72vw,680px);min-height:520px;background:#07132d url("./codex-clipboard-949077fb-cf8c-4099-b505-2828e133c447.png") center/cover no-repeat}.globe-preview:before{content:"";position:absolute;inset:0;background:rgba(3,14,35,.3)}.globe-preview button{position:relative;border:0;border-radius:999px;padding:17px 28px;background:#e03a1b;color:#fff;font:500 17px Onest,sans-serif;cursor:pointer;box-shadow:0 12px 28px #0006}.globe-preview button:focus-visible{outline:3px solid #ffae1a;outline-offset:4px}.globe-embed [hidden]{display:none!important}@media(max-width:800px){.globe-preview{height:72svh;min-height:440px}}
 </style>
 </head>
 <body>
@@ -94,7 +93,7 @@ h2{font-size:26px;margin-bottom:24px}
 <section id="work" class="showcase">
 <p class="eyebrow">Опыт в деталях</p><h2>Работы, которые можно рассмотреть</h2><p class="section-intro">От экранов мобильного сервиса до объёмных веб-сцен. В каждом проекте — своя задача и конкретное решение.</p>
 <article class="case featured"><a class="case-image" href="assets/tochka-mobile-cards.png" target="_blank"><img src="assets/tochka-mobile-cards.png" alt="Мобильные карточки организаций в сервисе Точка" loading="lazy"></a><div class="case-copy"><span class="tag">Собственный работающий продукт</span><h3>Точка</h3><p class="case-lead">Поиск организаций и работа с потенциальными клиентами в одном интерфейсе.</p><dl><dt>Задача</dt><dd>Помочь веб-специалисту найти подходящие организации и сохранять историю работы с ними.</dd><dt>Что реализовано</dt><dd>Карта и поиск, карточки организаций, контакты, блокнот и статусы, шаблоны сообщений и подписка.</dd><dt>Деталь интерфейса</dt><dd>На телефоне контакты и действия собраны внутри карточки: их удобно просматривать и использовать одной рукой.</dd></dl><a class="btn" href="https://tochka-klient.ru/" target="_blank" rel="noopener">Открыть проект</a></div></article>
-<article class="case globe-embed"><div class="case-copy"><span class="tag">Интерактивное 3D демо</span><h3>Глобус клиентов</h3><p class="case-lead">Нажмите «Посмотреть глобус», чтобы открыть сцену и выбрать город.</p><p>Визуальный эксперимент для «Точки». Метки и данные в демонстрации условные.</p></div><div class="globe-preview" id="globe-preview"><button type="button">Посмотреть глобус</button></div><iframe id="globe-frame" data-src="./globe-view.html" title="Интерактивный глобус клиентов" hidden allowfullscreen></iframe><noscript><a href="./globe-view.html">Открыть глобус</a></noscript></article>
+<article class="case globe-embed"><div class="case-copy"><span class="tag">Интерактивное 3D демо</span><h3>Глобус клиентов</h3><p class="case-lead">Крутите Землю, выбирайте города и приближайте кнопкой «+» прямо здесь.</p><p>Визуальный эксперимент для «Точки». Метки и данные в демонстрации условные.</p></div><iframe src="./globe-clients.html" title="Интерактивный глобус клиентов" loading="lazy" allowfullscreen></iframe></article>
 <div class="case-pair"><article class="case"><a class="case-image" href="assets/site-cover.png" target="_blank"><img src="assets/site-cover.png" alt="Визуальный концепт сайта на компьютере и телефоне" loading="lazy"></a><div class="case-copy"><span class="tag">Концепт сайта</span><h3>Сайт для бизнеса</h3><p>Концепт адаптивной страницы: как одна идея выглядит на большом экране и на телефоне.</p></div></article><article class="case"><a class="case-image" href="assets/portfolio-concept.png" target="_blank"><img src="assets/portfolio-concept.png" alt="Визуальный концепт портфолио с небом и самолётом" loading="lazy"></a><div class="case-copy"><span class="tag">Визуальный концепт</span><h3>Характер через 3D</h3><p>Небо, архитектура и самолёт как образ движения. Концепт визуального направления; на этом сайте идея развивается в интерактивной сцене.</p></div></article></div>
 <div class="process"><h3>Как пройдёт работа над вашим сайтом</h3><div><p><strong>Обсудим задачу</strong>Согласуем страницы, функции, материалы, бюджет и срок.</p><p><strong>Покажу направление</strong>Соберу структуру и первый экран, чтобы вы оценили стиль до готового сайта.</p><p><strong>Доведу до запуска</strong>Проверю мобильный вид, ссылки и согласованные функции, помогу с размещением.</p></div></div>
 </section>
@@ -151,17 +150,20 @@ function toggle(){
 }
 env.addEventListener('click',function(e){if(e.target.closest('a'))return;toggle()});
 env.addEventListener('keydown',function(e){if(e.target===env&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle()}});
-var globePreview=document.getElementById('globe-preview'),globeFrame=document.getElementById('globe-frame');
-var globeInView=false;new IntersectionObserver(function(entries){globeInView=entries[0].isIntersecting},{threshold:.05}).observe(globeFrame);
-globeFrame.addEventListener('load',function(){var win=globeFrame.contentWindow,raf=win.requestAnimationFrame.bind(win),last=0;win.requestAnimationFrame=function(callback){return raf(function(now){if(document.hidden||!globeInView||now-last<33){win.requestAnimationFrame(callback);return}last=now;callback(now)})}});
-globePreview.querySelector('button').addEventListener('click',function(){globeFrame.src=globeFrame.dataset.src;globeFrame.hidden=false;globePreview.hidden=true});
+if(!reduce){
+env.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=env.getBoundingClientRect();env.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*24+'deg');env.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5))*18+'deg')});
+env.addEventListener('pointerleave',function(){env.style.setProperty('--ry','0deg');env.style.setProperty('--rx','0deg')});
+document.querySelectorAll('.card').forEach(function(c){
+  c.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) translateZ(10px)'});
+  c.addEventListener('pointerleave',function(){c.style.transform=''});
+});}
 
 /* 3D */
 if(!window.THREE)return;
 var canvas=document.getElementById('bg');
 var mobile=innerWidth<800;
 var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1:1.5));
+renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.15;
@@ -207,7 +209,7 @@ function cloud(){
   }
   return g;
 }
-var nc=mobile?10:20;
+var nc=mobile?16:26;
 for(var i=0;i<nc;i++){
   var c=cloud();
   c.position.set((Math.random()-.5)*36,6-Math.random()*58,-4-Math.random()*14);
@@ -257,14 +259,14 @@ var gem2=new THREE.Mesh(new THREE.OctahedronGeometry(1.4,0),new THREE.MeshPhysic
 gem2.scale.y=1.5;gem2.position.set(-6,-34,-2);scene.add(gem2);
 
 /* drifting shards */
-var NS=mobile?24:60,dummy=new THREE.Object3D(),sh=[];
+var NS=mobile?40:80,dummy=new THREE.Object3D(),sh=[];
 var shards=new THREE.InstancedMesh(new THREE.TetrahedronGeometry(.3,0),new THREE.MeshStandardMaterial({metalness:.5,roughness:.25,flatShading:true,envMapIntensity:1.3}),NS);
 var pal=[0xff4d2e,0xffae1a,0xffffff,0xff8a5c],cc=new THREE.Color();
 for(var i=0;i<NS;i++){sh.push({ox:0,oy:0,vx:0,vy:0,x:(Math.random()-.5)*34,y:10-Math.random()*60,z:-10+Math.random()*9,s:.3+Math.random()*.6,p:Math.random()*6.28,k:.5+Math.random()*1.3});shards.setColorAt(i,cc.setHex(pal[i%4]))}
 shards.frustumCulled=false;scene.add(shards);
 
 /* sparkles */
-var n=mobile?200:500,pos=new Float32Array(n*3);
+var n=mobile?300:700,pos=new Float32Array(n*3);
 for(var i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*40;pos[i*3+1]=10-Math.random()*60;pos[i*3+2]=(Math.random()-.5)*26-3}
 var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
 var pts=new THREE.Points(pg,new THREE.PointsMaterial({map:sparkTex,size:.4,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
@@ -284,24 +286,54 @@ trail.frustumCulled=false;scene.add(trail);
 var hy=0;function resize(){var w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=cam.aspect<1?50+(1-cam.aspect)*45:50;cam.updateProjectionMatrix();var m=w<800;hero.position.x=m?.4:3.4;hy=m?4:0;hero.scale.setScalar(m?.7:1);knot.position.x=m?2.8:5.5;gem2.position.x=m?-3:-6}
 addEventListener('resize',resize);resize();
 
-var sy=0,t=0,lastParentFrame=0;
+var mx=0,my=0,sy=0,t=0,smx=0,smy=0,mxn=9,myn=9,kick=0,extra=0,hs=1,hvPrev=false,lastMove=0,burst=0;
+var ray=new THREE.Raycaster(),mv=new THREE.Vector2(),cpos=new THREE.Vector3();
+var clight=new THREE.PointLight(0xffd9a0,0,28);scene.add(clight);
+/* A small glint follows the pointer; a click sends one restrained ripple. */
+var cursorFx=new THREE.Group();
+var cursorDot=new THREE.Sprite(new THREE.SpriteMaterial({map:sparkTex,color:0xffe7aa,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+cursorDot.scale.setScalar(.48);cursorFx.add(cursorDot);
+var cursorRipple=new THREE.Mesh(new THREE.RingGeometry(.34,.36,64),new THREE.MeshBasicMaterial({color:0xffd282,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false}));
+cursorFx.add(cursorRipple);cursorFx.visible=false;scene.add(cursorFx);
+var touch=matchMedia('(hover: none)').matches;
+addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;mxn=mx*2;myn=-my*2;lastMove=performance.now()});
+document.documentElement.addEventListener('mouseleave',function(){mxn=9;myn=9});
+addEventListener('pointerdown',function(e){
+  if(e.target.closest&&e.target.closest('a,button,#env'))return;
+  mxn=e.clientX/innerWidth*2-1;myn=-(e.clientY/innerHeight)*2+1;
+  kick=.2;burst=1;lastMove=performance.now();
+  if(e.pointerType!=='mouse')setTimeout(function(){mxn=9;myn=9},700);
+});
 function maxS(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}
 function pp(u,out){out.set(Math.sin(u*.9)*4.5,cam.position.y-1.2+Math.sin(u*1.7)*1.2,2.5-Math.cos(u*.9)*1)}
 var p0=new THREE.Vector3(),p1=new THREE.Vector3();
-function frame(now){
-  requestAnimationFrame(frame);
-  if(document.hidden||globeInView||(mobile&&now-lastParentFrame<33))return;
-  lastParentFrame=now;
-  t+=reduce?0:(mobile?.02:.01);
+function frame(){
+  t+=reduce?0:.01;
   var target=scrollY/maxS();sy+=(target-sy)*.06;
   cam.position.y=-sy*42;
-  
-  cam.lookAt(0,cam.position.y,0);
+  if(touch){mx=Math.sin(t*.6)*.3;my=Math.cos(t*.5)*.2}
+  cam.position.x+=(mx*2-cam.position.x)*.04;
+  cam.lookAt(cam.position.x*.3,cam.position.y,0);
   sky.style.backgroundPosition='0 '+(sy*100)+'%';
   cam.updateMatrixWorld();
+  var mon=mxn<2,active=!reduce&&mon&&performance.now()-lastMove<1200;
+  ray.setFromCamera(mv.set(mxn,myn),cam);var ro=ray.ray.origin,rd=ray.ray.direction;
+  var cs=(3-ro.z)/rd.z;cpos.set(ro.x+rd.x*cs,ro.y+rd.y*cs,3);
+  clight.position.copy(cpos);clight.intensity=active?.55:0;
+  cursorFx.visible=active;
+  if(active){
+    var fade=Math.min(1,(1200-(performance.now()-lastMove))/300);
+    cursorFx.position.lerp(cpos,.35);cursorFx.lookAt(cam.position);
+    cursorDot.material.opacity=fade*.5;
+    cursorRipple.material.opacity=fade*(.12+burst*.48);
+    cursorRipple.scale.setScalar(1+burst*1.1);
+  }
+  var hv=mon&&ray.intersectObject(gem).length>0;
+  hs+=((hv?1.055:1)-hs)*.1;gem.scale.setScalar(hs);coreGlow.scale.setScalar(6+(hv?1.2:0)+kick*1.2);
+  if(hv&&!hvPrev)kick=Math.max(kick,.18);hvPrev=hv;
   hero.position.y=-sy*10+hy;
-  hero.rotation.y=t*.4;hero.rotation.x=0;
-  gem.rotation.x=t*.7;gem.rotation.z=t*.4;
+  smx+=(mx-smx)*.08;smy+=(my-smy)*.08;hero.rotation.y=t*.4+smx*2.2;hero.rotation.x=smy*1.2;
+  kick*=.94;extra+=kick*.12;gem.rotation.x=t*.7+extra;gem.rotation.z=t*.4+extra*.6;
   core.rotation.y=-t*1.4;core.scale.setScalar(1+Math.sin(t*3)*.08);
   rings[0].rotation.z=t*.5;rings[1].rotation.y=t*.7;rings[2].rotation.x=-t*.45;
   knot.rotation.x=t;knot.rotation.y=t*.6;
@@ -312,13 +344,14 @@ function frame(now){
   for(var i=0;i<NS;i++){var d=sh[i],bx=d.x+Math.sin(t*d.s+d.p)*.6,by=d.y+Math.cos(t*d.s*.8+d.p)*.6;
     d.vx-=d.ox*.03;d.vy-=d.oy*.03;d.vx*=.9;d.vy*=.9;d.ox+=d.vx;d.oy+=d.vy;
     dummy.position.set(bx+d.ox,by+d.oy,d.z);dummy.rotation.set(t*d.s+d.p,t*d.s*.7,d.p);dummy.scale.setScalar(d.k);dummy.updateMatrix();shards.setMatrixAt(i,dummy.matrix)}
-  shards.instanceMatrix.needsUpdate=true;
+  shards.instanceMatrix.needsUpdate=true;burst*=.84;
   var u=t*1.1+sy*14;pp(u,p0);pp(u+.08,p1);plane.position.copy(p0);plane.lookAt(p1);plane.rotation.z=Math.cos(u*.9)*.5;
   if(!tinit){for(var q=0;q<TN;q++){tp[q*3]=p0.x;tp[q*3+1]=p0.y;tp[q*3+2]=p0.z}tinit=true}
   tp.copyWithin(3,0,(TN-1)*3);tp[0]=p0.x;tp[1]=p0.y;tp[2]=p0.z;tg.attributes.position.needsUpdate=true;
   renderer.render(scene,cam);
+  requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+frame();
 })();
 </script>
 </body>
