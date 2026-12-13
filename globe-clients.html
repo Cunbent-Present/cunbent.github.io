@@ -28,8 +28,6 @@ header p{margin:0;max-width:40ch;color:#cfe3ff}
 #auto{pointer-events:auto;border:0;border-radius:999px;background:var(--red);color:#fff;padding:13px 20px;font:500 15px Onest,sans-serif;cursor:pointer}
 #auto:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .bar{flex-wrap:wrap}.ctl{display:flex;gap:8px;align-items:center;pointer-events:none}
-#zin,#zout{pointer-events:auto;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--ink);font:500 22px Onest,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-#zin:focus-visible,#zout:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 #card p.lg{font-size:13px;margin-top:8px}.d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}.d.r{background:#ff4d2e}.d.w{background:#fff;border:1px solid #8aa}
 @media (prefers-reduced-motion:reduce){#card{transition:none}}
 </style>
@@ -37,8 +35,8 @@ header p{margin:0;max-width:40ch;color:#cfe3ff}
 <body>
 <canvas id="c" aria-label="3D-глобус с городами России"></canvas>
 <div id="labels"></div>
-<header><h1>Глобус клиентов</h1><p>Крутите глобус, выбирайте города касанием. Приближайте кнопкой «+» или колесом мыши.</p></header>
-<div class="bar"><div id="card" role="status"><h3 id="cn"></h3><p>Здесь «Точка» показывает салоны и барбершопы без сайта. Это ваши будущие клиенты.</p><p class="lg"><i class="d r"></i>без сайта &nbsp;<i class="d w"></i>с сайтом &nbsp;· условные точки для демо</p></div><div class="ctl"><button id="zin" type="button" aria-label="Приблизить">+</button><button id="zout" type="button" aria-label="Отдалить">−</button><button id="auto" type="button" aria-pressed="true">Автовращение: вкл</button></div></div>
+<header><h1>Глобус клиентов</h1><p>Крутите глобус мышью или пальцем и выбирайте города.</p></header>
+<div class="bar"><div id="card" role="status"><h3 id="cn"></h3><p>Здесь «Точка» показывает салоны и барбершопы без сайта. Это ваши будущие клиенты.</p><p class="lg"><i class="d r"></i>без сайта &nbsp;<i class="d w"></i>с сайтом &nbsp;· условные точки для демо</p></div><div class="ctl"><button id="auto" type="button" aria-pressed="true">Автовращение: вкл</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -92,7 +90,7 @@ for(var i=1;i<cities.length;i++){
   arcs.push({curve:curve,sp:sp,o:i*.13});
 }
 
-var ty=-55*Math.PI/180-Math.PI/2,tx=.35,vy=0,drag=false,moved=0,lx=0,ly=0,focus=null,auto=!reduce,hover=-1,t=0,W=1,H=1,zt=0,zc=0,zFar=10,pts2={},dotGroup=null,dotN=0,dotShown=0;
+var ty=-55*Math.PI/180-Math.PI/2,tx=.35,vy=0,drag=false,moved=0,lx=0,ly=0,focus=null,auto=!reduce,hover=-1,t=0,W=1,H=1,pts2={},dotGroup=null,dotN=0,dotShown=0;
 var ray=new THREE.Raycaster(),nd=new THREE.Vector2();
 var dc=document.createElement('canvas');dc.width=dc.height=32;var dx2=dc.getContext('2d');dx2.fillStyle='#fff';dx2.beginPath();dx2.arc(16,16,15,0,6.2832);dx2.fill();var dotTex=new THREE.CanvasTexture(dc);
 function clearDots(){if(dotGroup){globe.remove(dotGroup);dotGroup.geometry.dispose();dotGroup=null}}
@@ -103,35 +101,32 @@ function spawn(i){clearDots();var c=cs[i],n=90,list=[],arr=[],col=[];
   var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setDrawRange(0,0);
   dotGroup=new THREE.Points(g,new THREE.PointsMaterial({size:.014,map:dotTex,vertexColors:true,transparent:true,alphaTest:.3,depthWrite:false}));globe.add(dotGroup);dotN=n;dotShown=0}
 function size(){W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;
-  var th=Math.tan(cam.fov*Math.PI/360),z=Math.max(R*1.45/th,R*1.4/(th*cam.aspect));zFar=z;cam.position.set(0,0,z);cam.updateProjectionMatrix()}
+  var th=Math.tan(cam.fov*Math.PI/360),z=Math.max(R*1.45/th,R*1.4/(th*cam.aspect));cam.position.set(0,0,z);cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 function pick(e){var r=cv.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(nd,cam);var h=ray.intersectObjects(hits);
   if(h.length){var v=h[0].object.getWorldPosition(new THREE.Vector3()),f=v.clone().normalize().dot(cam.position.clone().sub(v).normalize());if(f>.1)return h[0].object.userData.i}return -1}
 cv.addEventListener('pointerdown',function(e){pts2[e.pointerId]=[e.clientX,e.clientY];drag=true;moved=0;lx=e.clientX;ly=e.clientY;vy=0;cv.setPointerCapture(e.pointerId);cv.classList.add('drag')});
 cv.addEventListener('pointermove',function(e){
   if(pts2[e.pointerId]){pts2[e.pointerId]=[e.clientX,e.clientY];if(Object.keys(pts2).length>1){moved=99;lx=e.clientX;ly=e.clientY;return}}
-  if(drag){var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);var kz=1-.8*zc;ty+=dx*.007*kz;tx=Math.max(-.9,Math.min(.9,tx+dy*.005*kz));vy=dx*.007*kz;focus=null}
+  if(drag){var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);ty+=dx*.007;tx=Math.max(-.9,Math.min(.9,tx+dy*.005));vy=dx*.007;focus=null}
   else if(e.pointerType==='mouse'){hover=pick(e);cv.style.cursor=hover>=0?'pointer':'grab'}
 });
 function up(e){delete pts2[e.pointerId];if(!drag)return;drag=false;cv.classList.remove('drag');
-  if(moved<6){var i=pick(e);if(i>=0){focus=cs[i];cn.textContent=cities[i][0];card.classList.add('show');spawn(i)}else{focus=null;card.classList.remove('show');zt=0;clearDots()}}}
+  if(moved<6){var i=pick(e);if(i>=0){focus=cs[i];cn.textContent=cities[i][0];card.classList.add('show');spawn(i)}else{focus=null;card.classList.remove('show');clearDots()}}}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',function(){pts2={};drag=false;cv.classList.remove('drag')});
 autoBtn.addEventListener('click',function(){auto=!auto;autoBtn.setAttribute('aria-pressed',auto);autoBtn.textContent='Автовращение: '+(auto?'вкл':'выкл')});
 
-cv.addEventListener('wheel',function(e){e.preventDefault();zt=Math.max(0,Math.min(1,zt-e.deltaY*.0012))},{passive:false});
-document.getElementById('zin').addEventListener('click',function(){zt=Math.min(1,zt+.2)});
-document.getElementById('zout').addEventListener('click',function(){zt=Math.max(0,zt-.2)});
 var v3=new THREE.Vector3();
 function frame(){
   t+=reduce?0:.016;cloudsM.rotation.y+=reduce?0:.0003;
-  if(focus){var tyt=-focus.lon*Math.PI/180-Math.PI/2,d=((tyt-ty+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;ty+=d*.07;tx+=(focus.lat*Math.PI/180*(.6+.4*zc)-tx)*.07}
-  else if(!drag){ty+=vy;vy*=.95;if(auto)ty+=.0025*(1-zc)}
-  zc+=(zt-zc)*.06;cam.position.z=zFar+(2.7-zFar)*zc;cam.updateMatrixWorld();cloudsM.material.opacity=.85*(1-zc*.85);
+  if(focus){var tyt=-focus.lon*Math.PI/180-Math.PI/2,d=((tyt-ty+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;ty+=d*.07;tx+=(focus.lat*Math.PI/180-tx)*.07}
+  else if(!drag){ty+=vy;vy*=.95;if(auto)ty+=.0025}
+  cam.updateMatrixWorld();
   if(dotGroup){if(dotShown<dotN){dotShown+=.9;dotGroup.geometry.setDrawRange(0,Math.floor(dotShown))}dotGroup.material.size=.014+.003*Math.sin(t*4)}
   globe.rotation.set(tx,ty,0);globe.updateMatrixWorld(true);
   for(var i=0;i<cs.length;i++){var c=cs[i],ph=(t*.7+i*.17)%1;
-    c.ring.scale.setScalar((1+ph*2.6)*(1-.55*zc));c.ring.material.opacity=(1-ph)*.8;c.beam.scale.y=.8+.25*Math.sin(t*2+i);c.beam.material.opacity=.5*(1-.6*zc);
-    c.m.scale.setScalar((i===hover||focus===c?1.7:1)*(1-.55*zc));
+    c.ring.scale.setScalar((1+ph*2.6));c.ring.material.opacity=(1-ph)*.8;c.beam.scale.y=.8+.25*Math.sin(t*2+i);c.beam.material.opacity=.5;
+    c.m.scale.setScalar((i===hover||focus===c?1.7:1));
     c.m.getWorldPosition(v3);var f=v3.clone().normalize().dot(cam.position.clone().sub(v3).normalize());
     var p=v3.clone().project(cam);
     c.el.style.transform='translate('+((p.x*.5+.5)*W+12)+'px,'+((-p.y*.5+.5)*H-11)+'px)';
