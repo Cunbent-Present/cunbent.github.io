@@ -153,7 +153,7 @@ env.addEventListener('click',function(e){if(e.target.closest('a'))return;toggle(
 env.addEventListener('keydown',function(e){if(e.target===env&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle()}});
 var globePreview=document.getElementById('globe-preview'),globeFrame=document.getElementById('globe-frame');
 var globeInView=false;new IntersectionObserver(function(entries){globeInView=entries[0].isIntersecting},{threshold:.05}).observe(globeFrame);
-globeFrame.addEventListener('load',function(){var win=globeFrame.contentWindow,raf=win.requestAnimationFrame.bind(win),last=0;win.requestAnimationFrame=function(callback){return raf(function(now){if(now-last<33){win.requestAnimationFrame(callback);return}last=now;callback(now)})}});
+globeFrame.addEventListener('load',function(){var win=globeFrame.contentWindow,raf=win.requestAnimationFrame.bind(win),last=0;win.requestAnimationFrame=function(callback){return raf(function(now){if(document.hidden||!globeInView||now-last<33){win.requestAnimationFrame(callback);return}last=now;callback(now)})}});
 globePreview.querySelector('button').addEventListener('click',function(){globeFrame.src=globeFrame.dataset.src;globeFrame.hidden=false;globePreview.hidden=true});
 
 /* 3D */
