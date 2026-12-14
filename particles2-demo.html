@@ -181,8 +181,11 @@ function release(){if(!holdT)return;holdT=0;if(performance.now()-downAt<260){U.k
 addEventListener('pointerup',release);addEventListener('pointercancel',function(){holdT=0});
 document.documentElement.addEventListener('mouseleave',function(){last=-9999});
 
+var visible=true;
+addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&typeof e.data.portfolioParticlesVisible==='boolean')visible=e.data.portfolioParticlesVisible});
 var prev=performance.now();
 function frame(){
+  if(document.hidden||!visible){prev=performance.now();requestAnimationFrame(frame);return;}
   var now=performance.now(),dt=Math.min((now-prev)/1000,.05);prev=now;
   t+=reduce?0:dt;U.time.value=t;
   var act=now-last<2500;U.ms.value+=((act?1:0)-U.ms.value)*.1;U.hold.value+=(holdT-U.hold.value)*.12;
