@@ -98,7 +98,7 @@ void main(){
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mobile=innerWidth<800;
 var NP=mobile?2500:14000,NS=6,cv=document.getElementById('c');
 var renderer=new THREE.WebGLRenderer({canvas:cv,antialias:!mobile,alpha:true});
-var pr=Math.min(devicePixelRatio,mobile?1:2);renderer.setPixelRatio(pr);
+var pr=Math.min(devicePixelRatio,mobile?1:1.5);renderer.setPixelRatio(pr);
 var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);
 
 var PAL=[[0,.95,.25,.13],[.35,1,.7,.15],[.65,1,1,1],[1,.6,.84,1]];
