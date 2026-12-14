@@ -276,18 +276,7 @@ for(var i=0;i<14;i++){
 
 /* hero: faceted gem with glowing core, gold gyroscope rings, pearls */
 var hero=new THREE.Group();
-var gemGeo=new THREE.IcosahedronGeometry(2,0);
-if(gemGeo.index)gemGeo=gemGeo.toNonIndexed();
-var facetColors=new Float32Array(gemGeo.attributes.position.count*3),facetPalette=[0xe94324,0xf35a30,0xd83a20,0xff7040,0xc9321d],facetColor=new THREE.Color();
-for(var face=0;face<gemGeo.attributes.position.count/3;face++){
-  facetColor.setHex(facetPalette[face%facetPalette.length]);
-  for(var vertex=0;vertex<3;vertex++){
-    var offset=(face*3+vertex)*3;
-    facetColors[offset]=facetColor.r;facetColors[offset+1]=facetColor.g;facetColors[offset+2]=facetColor.b;
-  }
-}
-gemGeo.setAttribute('color',new THREE.BufferAttribute(facetColors,3));
-var gem=new THREE.Mesh(gemGeo,new THREE.MeshBasicMaterial({vertexColors:true,toneMapped:false}));
+var gem=new THREE.Mesh(new THREE.IcosahedronGeometry(2,0),new THREE.MeshStandardMaterial({color:0xff4a2a,metalness:.05,roughness:.35,envMapIntensity:.35,flatShading:true}));
 var core=new THREE.Mesh(new THREE.IcosahedronGeometry(.85,1),new THREE.MeshBasicMaterial({color:new THREE.Color().setRGB(2.2,1.3,.3),toneMapped:false}));
 var coreGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,fog:false}));
 coreGlow.scale.setScalar(6);
