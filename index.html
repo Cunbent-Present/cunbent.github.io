@@ -101,6 +101,7 @@ header{position:sticky;top:0;z-index:30;gap:18px;background:rgba(237,248,255,.96
 .faq details p{color:var(--muted);margin:12px 0 0}
 @media(max-width:1000px){.process>div{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.mira-case{grid-template-columns:1fr}.mira-preview{min-height:220px}.process>div{grid-template-columns:1fr}header{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px 18px}header b{font-size:12px;margin:0}header nav{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:nowrap;gap:14px;overflow-x:auto;white-space:nowrap}header nav a{margin:0;padding:4px 0;font-size:13px}.header-contact{grid-column:2;grid-row:1;padding:8px 11px;font-size:11px}}
+@media(max-width:800px){#bg{display:none}}
 </style>
 </head>
 <body>
@@ -160,7 +161,6 @@ header{position:sticky;top:0;z-index:30;gap:18px;background:rgba(237,248,255,.96
 </section>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -189,13 +189,18 @@ var particleFrame=document.querySelector('.particle-showcase iframe'),particleVi
 if(particleFrame){
   function loadParticles(){if(innerWidth>800&&!particleFrame.getAttribute('src'))particleFrame.src=particleFrame.dataset.src}
   function updateParticleVisibility(){if(particleFrame.contentWindow)particleFrame.contentWindow.postMessage({portfolioParticlesVisible:particleVisible},location.origin)}
-  new IntersectionObserver(function(entries){particleVisible=entries[0].isIntersecting;updateParticleVisibility()},{threshold:.01}).observe(particleFrame);
+  new IntersectionObserver(function(entries){particleVisible=entries[0].isIntersecting;if(particleVisible)loadParticles();updateParticleVisibility()},{threshold:.01}).observe(particleFrame);
   particleFrame.addEventListener('load',updateParticleVisibility);
-  addEventListener('resize',loadParticles);loadParticles();
+  addEventListener('resize',function(){if(particleVisible)loadParticles()});
 }
 
 /* 3D */
-if(!window.THREE)return;
+if(innerWidth<=800)return;
+var threeScript=document.createElement('script');
+threeScript.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+threeScript.onload=start3D;
+document.head.append(threeScript);
+function start3D(){
 var canvas=document.getElementById('bg');
 var mobile=innerWidth<800;
 var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:!mobile,alpha:true,powerPreference:'high-performance'});
@@ -346,7 +351,7 @@ var p0=new THREE.Vector3(),p1=new THREE.Vector3();
 var lastMainFrame=0,qualityTime=0,qualityFrames=0,qualityReduced=false,lastSky=-1;
 function frame(now){
   requestAnimationFrame(frame);
-  if(document.hidden||(now-lastMainFrame<(mobile?33:16)))return;
+  if(document.hidden||particleVisible||(now-lastMainFrame<(mobile?33:16)))return;
   var frameGap=now-lastMainFrame;
   if(lastMainFrame&&frameGap<250){
     qualityTime+=frameGap;qualityFrames++;
@@ -401,6 +406,7 @@ function frame(now){
   renderer.render(scene,cam);
 }
 requestAnimationFrame(frame);
+}
 })();
 </script>
 </body>
