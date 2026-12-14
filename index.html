@@ -360,12 +360,12 @@ var p0=new THREE.Vector3(),p1=new THREE.Vector3();
 var lastMainFrame=0,qualityTime=0,qualityFrames=0,qualityReduced=false,lastSky=-1;
 function frame(now){
   requestAnimationFrame(frame);
-  if(document.hidden||particleVisible||(now-lastMainFrame<(mobile?33:16)))return;
+  if(document.hidden||particleVisible||(now-lastMainFrame<16))return;
   var frameGap=now-lastMainFrame;
   if(lastMainFrame&&frameGap<250){
     qualityTime+=frameGap;qualityFrames++;
-    if(qualityFrames>=90){
-      if(qualityTime/qualityFrames>42&&!qualityReduced){
+    if(qualityFrames>=60){
+      if(qualityTime/qualityFrames>25&&!qualityReduced){
         qualityReduced=true;renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?.75:1));resize();
       }
       qualityTime=0;qualityFrames=0;
