@@ -190,7 +190,7 @@ html{scroll-padding-top:86px}
 .island-switch span{font-size:18px;line-height:1}
 .island-after-dark :is(.hero h1,.hero p,.hero .text-link,#skills>h2,#services>h2,#services>p,#faq>h2,#contact>h2,#contact>.hint,#contact>.hint a){color:#f3f7ff}
 .island-after-dark .hero::before{background:linear-gradient(90deg,#0713229c,transparent 65%)}
-.island-after-dark :is(.hero .text-link,#env):focus-visible{outline:2px solid #ffdf9c;outline-offset:4px}
+.island-after-dark :is(.hero .btn,.hero .text-link,#env):focus-visible{outline:2px solid #ffdf9c;outline-offset:4px}
 @media(max-width:800px){.island-switch{bottom:0;min-height:44px;font-size:12px}.island-zone:has(.island-switch:not([hidden])){margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.island-switch{transition:none}}
 </style>
@@ -539,14 +539,14 @@ cam.add(skyDrawing);
 
 const sunColor=sunM.material.color.clone(),moonColor=new THREE.Color(.56,.78,1.2);
 const dayFog=scene.fog.color.clone(),nightFog=new THREE.Color(0x244062);
-const dayCloud=cloudMaterial.color.clone(),nightCloud=new THREE.Color(0x7c9bc1);
+const dayCloud=cloudMaterial.color.clone(),nightCloud=new THREE.Color(.055,.10,.22);
 let nightTarget=0,nightAmount=0;
 function showIslandNight(amount){
   nightBackdrop.style.opacity=amount;
   document.body.classList.toggle('island-after-dark',amount>=.42);
   scene.fog.color.copy(dayFog).lerp(nightFog,amount);
   cloudMaterial.color.copy(dayCloud).lerp(nightCloud,amount);
-  cloudMaterial.emissiveIntensity=.36-.28*amount;
+  cloudMaterial.emissiveIntensity=.36-.35*amount;
   key.intensity=2.2-1.56*amount;
   rim.intensity=1.2-.27*amount;
   sunM.material.color.copy(sunColor).lerp(moonColor,amount);
