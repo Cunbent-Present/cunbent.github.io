@@ -512,13 +512,13 @@ isle.traverse(object=>{
     if(!material.transparent&&!islandSurfaces.has(material))islandSurfaces.set(material,material.color.clone());
   }
 });
-const dayWindow=new THREE.Color(0xffe07a).convertSRGBToLinear().multiplyScalar(.90);
-const litWindow=new THREE.Color(0xffd37b).convertSRGBToLinear();
+const dayWindow=new THREE.Color(0x91b9c4);
+const litWindow=new THREE.Color(0xffbb64);
 const windowMaterial=new THREE.MeshBasicMaterial({color:dayWindow,toneMapped:false});
-put(new THREE.BoxGeometry(.22,.2,.04),windowMaterial,.22,.34,.41,b3);
-// Keep the halo flat against the facade and behind the window itself.
-const windowGlow=new THREE.MeshBasicMaterial({map:sparkTex,color:0xffb340,toneMapped:false,blending:THREE.AdditiveBlending,transparent:true,opacity:0,depthWrite:false});
-put(new THREE.PlaneGeometry(.46,.37),windowGlow,.22,.34,.403,b3);
+// Opaque frame and glass sit in front of the wall, so they stay intact as the house turns.
+put(new THREE.BoxGeometry(.29,.26,.045),M(0x694535),.22,.34,.43,b3);
+put(new THREE.BoxGeometry(.21,.18,.045),windowMaterial,.22,.34,.478,b3);
+put(new THREE.BoxGeometry(.014,.18,.01),M(0x694535),.22,.34,.506,b3);
 
 const fireflyPositions=new Float32Array(30*3);
 const fireflyGeometry=new THREE.BufferGeometry();
@@ -556,7 +556,6 @@ function showIslandNight(amount){
     material.color.setRGB(original.r*(1-.67*amount),original.g*(1-.52*amount),original.b*(1-.15*amount));
   }
   windowMaterial.color.copy(dayWindow).lerp(litWindow,amount);
-  windowGlow.opacity=amount*.32;
 }
 
 /* drifting shards */
