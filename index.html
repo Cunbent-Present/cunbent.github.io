@@ -136,6 +136,41 @@ html{scroll-padding-top:86px}
  .showcase{margin-inline:10px}
 }
 @media(max-width:365px){.hero-actions{font-size:13px;gap:8px}.hero-actions .btn{padding:12px}.hero{padding-inline:15px}}
+
+:is(.btn,.header-contact){
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 5px 12px #9c301b26;
+  transition:transform .22s ease,background-color .22s ease,box-shadow .22s ease;
+}
+:is(.btn,.header-contact)::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(108deg,transparent 28%,#fff5 48%,transparent 68%);
+  opacity:0;
+  transform:translateX(-110%);
+}
+@keyframes button-gleam{
+  15%{opacity:1}
+  to{opacity:0;transform:translateX(110%)}
+}
+:is(.btn,.header-contact):focus-visible::after{animation:button-gleam .62s ease-out}
+.text-link{transition:color .2s ease,text-underline-offset .2s ease}
+.text-link:focus-visible{color:#a72c18;text-underline-offset:9px}
+@media (hover:hover){
+  :is(.btn,.header-contact):hover{transform:translateY(-3px);box-shadow:0 9px 18px #9c301b3c}
+  :is(.btn,.header-contact):hover::after{animation:button-gleam .62s ease-out}
+  .text-link:hover{color:#a72c18;text-underline-offset:9px}
+}
+:is(.btn,.header-contact):active{transform:translateY(1px) scale(.97);box-shadow:0 2px 5px #9c301b30;transition-duration:90ms}
+@media (prefers-reduced-motion:reduce){
+  :is(.btn,.header-contact,.text-link){transition:none;transform:none}
+  :is(.btn,.header-contact)::after{display:none}
+  :is(.btn,.header-contact):is(:hover,:active){transform:none}
+}
 </style>
 </head>
 <body>
@@ -268,27 +303,48 @@ scene.add(new THREE.HemisphereLight(0xffffff,0xffc98a,.7));
 var key=new THREE.DirectionalLight(0xffe0b0,2.2);key.position.set(6,9,7);scene.add(key);
 var rim=new THREE.DirectionalLight(0x8ec8ff,1.2);rim.position.set(-7,2,-6);scene.add(rim);
 
-/* clouds: smooth puffs + soft haze sprites */
-var cmat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:0,emissive:0xcfe6ff,emissiveIntensity:.45});
-var cgeo=new THREE.IcosahedronGeometry(1,1);
-var clouds=[];
-function cloud(){
-  var g=new THREE.Group(),k=6+Math.floor(Math.random()*4);
-  for(var i=0;i<k;i++){
-    var r=.63+Math.random()*.72,m=new THREE.Mesh(cgeo,cmat);
-    m.scale.set(r,r*.78,r);
-    m.position.set((i-k/2)*1.05+Math.random()*.5,Math.random()*.7-Math.abs(i-k/2)*.14,Math.random()*.9);
-    g.add(m);
+/* Each depth layer draws all of its cloud puffs together. */
+const cloudMaterial=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,emissive:0xcfe6ff,emissiveIntensity:.36});
+const cloudGeometry=new THREE.IcosahedronGeometry(1,2);
+const puffsPerCloud=7;
+const cloudLayers=[
+  {depth:-19,drift:.85,phase:.2,hero:[[.70,5.4,1.08],[-.83,5.9,.9]]},
+  {depth:-12,drift:1.15,phase:1.6,hero:[[.91,1.1,1.04],[-.88,-4.6,.86]]},
+  {depth:-6,drift:1.55,phase:3.1,hero:[[.87,-3.6,.92]]}
+].map((layer,index)=>{
+  const count=mobile?5:8;
+  const clouds=layer.hero.slice();
+  for(let row=0;clouds.length<count;row++){
+    const side=(row+index)%2===0?1:-1;
+    const distance=7+row*(40/(count-layer.hero.length))+index*1.25;
+    clouds.push([side*(.56+hash(row,index,1)*.39),-distance,.76+hash(row,index,3)*.53]);
   }
-  return g;
-}
-var nc=mobile?8:14;
-for(var i=0;i<nc;i++){
-  var c=cloud();
-  c.position.set((Math.random()-.5)*36,6-Math.random()*58,-4-Math.random()*14);
-  c.scale.setScalar(.8+Math.random()*1.3);
-  c.userData.v=.003+Math.random()*.006;
-  clouds.push(c);scene.add(c);
+  const mesh=new THREE.InstancedMesh(cloudGeometry,cloudMaterial,count*puffsPerCloud);
+  mesh.frustumCulled=false;
+  scene.add(mesh);
+  return {...layer,clouds,mesh};
+});
+const cloudPuff=new THREE.Object3D();
+function placeClouds(viewWidth){
+  for(const layer of cloudLayers){
+    const halfWidth=viewWidth*(cam.position.z-layer.depth)/20;
+    let instance=0;
+    layer.clouds.forEach(([anchor,y,size],cloudIndex)=>{
+      for(let puff=0;puff<puffsPerCloud;puff++){
+        const offset=puff-(puffsPerCloud-1)/2;
+        const radius=(.60+hash(cloudIndex,puff,layer.depth)*.47)*size;
+        cloudPuff.position.set(
+          anchor*halfWidth+offset*.57*size,
+          y+(hash(puff,cloudIndex,4)*.45-Math.abs(offset)*.12)*size,
+          layer.depth+hash(puff,cloudIndex,8)*.9
+        );
+        cloudPuff.scale.set(radius*1.18,radius*.76,radius);
+        cloudPuff.updateMatrix();
+        layer.mesh.setMatrixAt(instance++,cloudPuff.matrix);
+      }
+    });
+    layer.mesh.instanceMatrix.needsUpdate=true;
+  }
 }
 for(var i=0;i<(mobile?6:12);i++){
   var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffTex,transparent:true,opacity:.55,depthWrite:false,fog:false}));
@@ -469,6 +525,7 @@ function resize(){
  const rect=zone.getBoundingClientRect();
  introHeight=intro.offsetHeight;
  spanY=20*Math.tan(cam.fov*Math.PI/360);spanX=spanY*cam.aspect;
+ placeClouds(spanX*.5);
  anchorX=((rect.left+rect.width*.5)/w-.5)*spanX;
  anchorY=(.5-(rect.top+scrollY+rect.height*.435)/h)*spanY;
  islandScale=Math.min(rect.width*.91/8.3,rect.height*.94/6.75)*spanY/h;
@@ -562,6 +619,7 @@ function frame(now){
   g.rotation.y=-Math.atan2(g.position.x,10);
   g.rotation.order='YXZ';
   isle.rotation.y=spin-.13+.31*Math.sin(t*.62)+smx*.65+sy*6.283185;
+  isle.rotation.z=.027*Math.sin(t*.95);
   isle.position.y=Math.sin(t*1.4)*.09;
   kick*=.94;
   pin.rotation.y=-isle.rotation.y+.20*Math.sin(t*1.4);pin.position.y=Y0+2.1+Math.sin(t*2.2)*.12+kick;
@@ -571,7 +629,10 @@ function frame(now){
 
   halo.rotation.z=t*.2;sunGlow.material.opacity=.85+Math.sin(t*2)*.1;
   pts.rotation.y=t*.04;
-  for(var i=0;i<clouds.length;i++){var c=clouds[i];c.position.x+=reduce?0:c.userData.v;if(c.position.x>20)c.position.x=-20}
+  for(const layer of cloudLayers){
+    layer.mesh.position.x=layer.drift*Math.sin(t*.38+layer.phase);
+    layer.mesh.position.y=.18*Math.sin(t*.62+layer.phase);
+  }
   for(var i=0;i<NS;i++){var d=sh[i],bx=d.x+Math.sin(t*d.s+d.p)*.6,by=d.y+Math.cos(t*d.s*.8+d.p)*.6;
     d.vx-=d.ox*.03;d.vy-=d.oy*.03;d.vx*=.9;d.vy*=.9;d.ox+=d.vx;d.oy+=d.vy;
     dummy.position.set(bx+d.ox,by+d.oy,d.z);dummy.rotation.set(t*d.s+d.p,t*d.s*.7,d.p);dummy.scale.setScalar(d.k);dummy.updateMatrix();shards.setMatrixAt(i,dummy.matrix)}
