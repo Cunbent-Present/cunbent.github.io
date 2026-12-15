@@ -235,9 +235,8 @@ threeScript.onload=start3D;
 document.head.append(threeScript);
 function start3D(){
 var canvas=document.getElementById('bg');
-var mobile=innerWidth<800;
-var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:!mobile,alpha:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1:1.5));
+var mobile=innerWidth<=800;
+var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.15;
@@ -306,21 +305,42 @@ function jit(ge,a){var p=ge.attributes.position;for(var i=0;i<p.count;i++){var x
 function put(ge,m,x,y,z,par){var o=new THREE.Mesh(ge,m);o.position.set(x,y,z);par.add(o);return o}
 function grp(x,y,z,ry,par){var o=new THREE.Group();o.position.set(x,y,z);o.rotation.y=ry||0;par.add(o);return o}
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
-function screenTexture(w,h,fn){var c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+function screenTexture(width,height,textureWidth,textureHeight,draw){
+ const surface=document.createElement('canvas');
+ surface.width=textureWidth;
+ surface.height=textureHeight;
+ const ctx=surface.getContext('2d');
+ ctx.scale(textureWidth/width,textureHeight/height);
+ const texture=new THREE.CanvasTexture(surface);
+ texture.encoding=THREE.sRGBEncoding;
+ texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+ function redraw(){
+  draw(ctx,width,height);
+  texture.needsUpdate=true;
+ }
+ redraw();
+ if(document.fonts){
+  Promise.allSettled([
+   document.fonts.load('700 44px Unbounded','Сайты Точка'),
+   document.fonts.load('500 18px Onest','с характером Заказать')
+  ]).then(redraw);
+ }
+ return texture;
+}
 
-var TB=screenTexture(512,320,function(x,w,h){
+var TB=screenTexture(512,320,1024,512,function(x,w,h){
  x.fillStyle='#f6fbff';x.fillRect(0,0,w,h);x.fillStyle='#e1eefb';x.fillRect(0,0,w,34);
  ['#ff6b5e','#ffc34d','#3ed16f'].forEach(function(c,i){x.fillStyle=c;x.beginPath();x.arc(20+i*18,17,5,0,6.283);x.fill()});
  var gr=x.createLinearGradient(0,34,w,190);gr.addColorStop(0,'#bfe3ff');gr.addColorStop(1,'#ffe3cf');x.fillStyle=gr;x.fillRect(0,34,w,170);
- x.fillStyle='#0f2a44';x.font='800 44px Unbounded,Onest,sans-serif';x.fillText('Сайты',28,110);
+ x.fillStyle='#0f2a44';x.font='700 44px Unbounded,Onest,sans-serif';x.fillText('Сайты',28,110);
  x.font='500 18px Onest,sans-serif';x.fillText('с характером',30,140);
- x.fillStyle='#e5391b';rr(x,28,158,130,34,17);x.fill();x.fillStyle='#fff';x.font='600 15px Onest,sans-serif';x.fillText('Заказать',52,181);
+ x.fillStyle='#e5391b';rr(x,28,158,130,34,17);x.fill();x.fillStyle='#fff';x.font='500 15px Onest,sans-serif';x.fillText('Заказать',52,181);
  x.fillStyle='#ffd0b0';x.beginPath();x.arc(400,120,58,0,6.283);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(420,102,22,0,6.283);x.fill();
  for(var i=0;i<3;i++){x.fillStyle='#fff';rr(x,24+i*162,218,148,80,14);x.fill();x.fillStyle=['#6bb8ff','#ff9a6c','#ffd35c'][i];x.beginPath();x.arc(52+i*162,246,14,0,6.283);x.fill();x.fillStyle='#cfdceb';rr(x,76+i*162,238,70,10,5);x.fill();rr(x,40+i*162,266,100,10,5);x.fill()}});
-var TP=screenTexture(300,560,function(x,w,h){
+var TP=screenTexture(300,560,512,1024,function(x,w,h){
  x.fillStyle='#1f2b3a';x.fillRect(0,0,w,h);x.fillStyle='#f6fbff';rr(x,10,10,w-20,h-20,34);x.fill();
  x.fillStyle='#1f2b3a';rr(x,w/2-34,22,68,16,8);x.fill();
- x.fillStyle='#0f2a44';x.font='800 28px Unbounded,Onest,sans-serif';x.fillText('Точка',30,90);
+ x.fillStyle='#0f2a44';x.font='700 28px Unbounded,Onest,sans-serif';x.fillText('Точка',30,90);
  for(var i=0;i<4;i++){x.fillStyle='#fff';rr(x,26,112+i*86,w-52,72,16);x.fill();x.fillStyle=['#6bb8ff','#ff9a6c','#ffd35c','#6bb8ff'][i];x.beginPath();x.arc(58,148+i*86,18,0,6.283);x.fill();x.fillStyle='#cfdceb';rr(x,88,136+i*86,130,10,5);x.fill();rr(x,88,156+i*86,90,10,5);x.fill()}
  x.fillStyle='#e5391b';rr(x,30,h-96,w-60,52,26);x.fill()});
 // island
@@ -347,9 +367,9 @@ put(new THREE.CylinderGeometry(.015,.015,.2,6),M(0xffffff),0,.26,0,head);var ant
  if(t[2]===0){put(new THREE.ConeGeometry(.38,.8,6),M(0x47b7ac),0,.6,0,o);put(new THREE.ConeGeometry(.28,.65,6),M(0x66d2b5),0,1.0,0,o)}
  else put(jit(new THREE.IcosahedronGeometry(.4,0),.08),M(0x8cddba),0,.6,0,o)});
 var pin=grp(.3,Y0+2.1,-.2,0,isle);
-put(new THREE.SphereGeometry(.4,28,20),M(0xe5391b,.25),0,0,0,pin);
-var cone=put(new THREE.ConeGeometry(.31,.75,20),M(0xe5391b,.25),0,-.55,0,pin);cone.rotation.x=Math.PI;
-put(new THREE.SphereGeometry(.14,16,12),M(0xffffff,.3),0,.02,.33,pin);put(new THREE.SphereGeometry(.14,16,12),M(0xffffff,.3),0,.02,-.33,pin);
+put(new THREE.SphereGeometry(.4,48,28),M(0xe5391b,.25),0,0,0,pin);
+var cone=put(new THREE.ConeGeometry(.31,.75,36),M(0xe5391b,.25),0,-.55,0,pin);cone.rotation.x=Math.PI;
+put(new THREE.SphereGeometry(.14,32,18),M(0xffffff,.3),0,.02,.33,pin);put(new THREE.SphereGeometry(.14,32,18),M(0xffffff,.3),0,.02,-.33,pin);
 var ring=new THREE.Mesh(new THREE.RingGeometry(.3,.38,40),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide}));
 ring.rotation.x=-Math.PI/2;ring.position.set(.3,Y0+.03,-.2);isle.add(ring);
 
@@ -433,10 +453,19 @@ trail.frustumCulled=false;scene.add(trail);
 const zone=document.querySelector('.island-zone'),intro=document.querySelector('.hero');
 scene.add(cam);cam.add(g);
 let anchorX,anchorY,spanX,spanY,islandScale,introHeight;
+let qualityReduced=false;
 function resize(){
- const w=innerWidth,h=innerHeight;
- mobile=w<=800;
- renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=cam.aspect<1?50+(1-cam.aspect)*45:50;cam.updateProjectionMatrix();
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h)return;
+ mobile=innerWidth<=800;
+ const preferredRatio=Math.min(Math.max(devicePixelRatio,1.5),mobile?1.75:2);
+ const pixelBudget=mobile?1_600_000:3_600_000;
+ const ratio=Math.max(1,Math.min(preferredRatio,Math.sqrt(pixelBudget/(w*h))));
+ const renderRatio=qualityReduced?Math.max(1,ratio*.8):ratio;
+ if(canvas.width!==Math.floor(w*renderRatio)||canvas.height!==Math.floor(h*renderRatio)){
+  renderer.setDrawingBufferSize(w,h,renderRatio);
+ }
+ cam.aspect=w/h;cam.fov=cam.aspect<1?50+(1-cam.aspect)*45:50;cam.updateProjectionMatrix();
  const rect=zone.getBoundingClientRect();
  introHeight=intro.offsetHeight;
  spanY=20*Math.tan(cam.fov*Math.PI/360);spanX=spanY*cam.aspect;
@@ -473,16 +502,26 @@ addEventListener('pointerdown',function(e){
 function maxS(){return Math.max(1,document.documentElement.scrollHeight-innerHeight)}
 function pp(u,out){out.set(Math.sin(u*.9)*4.5,cam.position.y+(mobile?2.9:-1.83)+Math.sin(u*1.7)*.8,2.5-Math.cos(u*.9)*1)}
 var p0=new THREE.Vector3(),p1=new THREE.Vector3();
-var lastMainFrame=0,qualityTime=0,qualityFrames=0,qualityReduced=false,lastSky=-1;
+var lastMainFrame=0,qualityTime=0,qualityFrames=0,lastSky=-1;
+let nextFrameTime=0,slowWindows=0;
 function frame(now){
   requestAnimationFrame(frame);
-  if(document.hidden||particleVisible||(now-lastMainFrame<16))return;
+  if(document.hidden||particleVisible){
+    lastMainFrame=0;
+    nextFrameTime=0;
+    qualityTime=qualityFrames=slowWindows=0;
+    return;
+  }
+  if(now+1<nextFrameTime)return;
+  nextFrameTime=Math.max(nextFrameTime+1000/60,now);
   var frameGap=now-lastMainFrame;
-  if(lastMainFrame&&frameGap<250){
+  if(!qualityReduced&&lastMainFrame&&frameGap<250){
     qualityTime+=frameGap;qualityFrames++;
     if(qualityFrames>=60){
-      if(qualityTime/qualityFrames>25&&!qualityReduced){
-        qualityReduced=true;renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?.75:1));resize();
+      slowWindows=qualityTime/qualityFrames>27?slowWindows+1:0;
+      if(slowWindows>=2){
+        qualityReduced=true;
+        resize();
       }
       qualityTime=0;qualityFrames=0;
     }
