@@ -16,8 +16,7 @@ document.addEventListener('keydown', event => {
 });
 function updateHeader() {
   header.classList.toggle('solid', scrollY > 16);
-  document.querySelector('.sky').classList.toggle('detail',scrollY>innerHeight*.36);
-  document.querySelector('.sky').classList.toggle('reading', scrollY > innerHeight * 1.65);
+  sky.classList.toggle('reading',scrollY>innerHeight*.36);
 }
 const sky=document.querySelector('.sky');
 let resumeSky;
@@ -43,7 +42,7 @@ function paintWaves() {
     const phase = Math.PI * 2;
     const ridge = Math.sin((x * 1.24 + .17 - t * .08) * phase);
     const swell = Math.cos((x * 2.32 - t * .25) * phase);
-    const rise = mobile ? .72 : .91 - .44 * x;
+    const rise = mobile ? .8 : .94 - .23 * x;
     return height * rise + field * (.135 * ridge + .055 * swell + (t - .5) * .27);
   }
   ctx.globalCompositeOperation = 'lighter';
