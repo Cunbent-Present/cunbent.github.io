@@ -129,7 +129,7 @@ const reveal=new IntersectionObserver(entries=>{
     reveal.unobserve(entry.target);
   }
 });
-document.querySelectorAll('.section h2,.project,.skills,.steps li,.services a').forEach(node=>reveal.observe(node));
+document.querySelectorAll('.section h2,.skills,.steps li,.services a').forEach(node=>reveal.observe(node));
 
 for(const card of document.querySelectorAll('.services a')) {
   card.addEventListener('pointermove',event=>{

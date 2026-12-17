@@ -79,14 +79,7 @@ em{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.
 h2{font-size:clamp(40px,5.2vw,80px);text-wrap:balance}
 h3{font-size:clamp(28px,3.6vw,54px)}
 .section p:not(.eyebrow),details p{color:var(--muted);max-width:55ch;margin-top:16px}
-#work h2,#services h2{margin-bottom:clamp(40px,5vw,80px);max-width:22ch}
-.project{display:grid;align-items:center;grid-template-columns:1.24fr 1fr;gap:7%;padding-block:50px;border-top:1px solid var(--line)}
-.project.reverse{grid-template-columns:1fr 1.24fr}
-.reverse .cover{order:1}
-.cover{display:block;border-radius:20px;overflow:hidden}
-.cover img{display:block;width:100%;height:auto;transition:transform .5s}
-.cover:hover img{transform:scale(1.03)}
-.project h3{margin-top:18px}
+#services h2{margin-bottom:clamp(40px,5vw,80px);max-width:22ch}
 .more{margin-top:30px;color:var(--ice)}
 .logo-static{display:none}
 .skills{display:flex;flex-wrap:wrap;list-style:none;gap:10px;margin-top:32px;padding:0}
@@ -257,7 +250,6 @@ em{color:#b92e14}
 .primary:hover{background:#c92f13;color:#fff}
 .discuss .arrow{color:#e03a1b}
 .section p:not(.eyebrow),details p{color:#43627f}
-.project{border-color:#10304f30}
 .more,#services p a{color:#b92e14}
 .skills li{background:#ffffffe8;border-color:#4fb0ff8c;color:#10304f}
 .band{background:#eff8ff88}
