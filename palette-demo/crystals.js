@@ -10,7 +10,7 @@
   }
   function crystal(ctx,x,y,r,opacity){
     const warm=random()>.978;
-    const colors=warm?['#e7ff7d','#c5f700','#8baa00','#d3ff35']:['#fdffff','#ffa27b','#ce290b','#ffc1a8'];
+    const colors=warm?['#ffb457','#fa6326','#b64724','#ff9442']:['#75dbff','#1997eb','#0959b4','#39bbff'];
     const tilt=random()*.8-.4;
     ctx.save();
     ctx.translate(x,y);
@@ -72,7 +72,7 @@
   const T=window.THREE;
   const mark=document.querySelector('#monogram');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  if(!T)return;
+  if(!T || matchMedia('(max-width:880px)').matches)return;
   let renderer,view=false,frame,previous=0,t=0;
   mark.hidden=false;
   function init(){
@@ -137,8 +137,8 @@
             float rim=pow(1.-abs(dot(n,ray)),2.);
             float h=r.y+.42*r.x+.24*sin(r.z*5.);
             float f=.49+.28*sin(5.*h)+.21*r.y;
-            vec3 base=mix(vec3(.3,.27,.24),vec3(.99,1.,1.),f);
-            base=mix(base,mix(vec3(.38,.52,.0),vec3(.77,.97,0.),f),warm);
+            vec3 base=mix(vec3(.006,.056,.26),vec3(.48,.94,1.),f);
+            base=mix(base,mix(vec3(.91,.17,.02),vec3(1.,.66,.23),f),warm);
             float shine=.8*exp(-abs(h-.5)*18.)+.65*exp(-abs(h+.47)*31.);
             gl_FragColor=vec4(base+shine+rim*.45,1.);
           }`
@@ -150,8 +150,8 @@
     metal(shape,.6,0);
     const dash=metal(inset,.68,1);
     const orbit=new T.Group();
-    const ring=new T.Mesh(new T.TorusGeometry(2.25,.009,8,180),new T.MeshBasicMaterial({color:0xfdffff,transparent:true,opacity:.7}));
-    const bead=new T.Mesh(new T.SphereGeometry(.09,24,16),new T.MeshBasicMaterial({color:0xc5f700}));
+    const ring=new T.Mesh(new T.TorusGeometry(2.25,.009,8,180),new T.MeshBasicMaterial({color:0x68d4ff,transparent:true,opacity:.7}));
+    const bead=new T.Mesh(new T.SphereGeometry(.09,24,16),new T.MeshBasicMaterial({color:0xff893e}));
     orbit.add(ring,bead);
     studio.add(orbit);
     let angle=0, drag=null, inertial=0;

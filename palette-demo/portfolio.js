@@ -47,11 +47,11 @@ function paintWaves() {
   }
   ctx.globalCompositeOperation = 'lighter';
   const gradient = ctx.createLinearGradient(0,0,width,0);
-  gradient.addColorStop(0, mobile ? '#fdffff80':'#fdffff50');
-  gradient.addColorStop(.35, mobile ? '#fdffff90':'#fdffff31');
-  gradient.addColorStop(.62,'#fff6bf99');
-  gradient.addColorStop(.84,'#e0fa6480');
-  gradient.addColorStop(1,'#c5f700a0');
+  gradient.addColorStop(0, mobile ? '#008bff9e':'#0073ff65');
+  gradient.addColorStop(.35, mobile ? '#009dffb0':'#0084ff31');
+  gradient.addColorStop(.62,'#008fffce');
+  gradient.addColorStop(.84,'#22aaffb8');
+  gradient.addColorStop(1,'#00aaffec');
   ctx.strokeStyle = gradient;
   for(let i=0;i<115;i++) {
     const t = i/114;
@@ -67,8 +67,8 @@ function paintWaves() {
     const y = ribbon(x,.42);
     const size = field * .19;
     const g = ctx.createRadialGradient(x*width,y,0,x*width,y,size);
-    g.addColorStop(0,'#ff9a56');
-    g.addColorStop(1,'#f4290200');
+    g.addColorStop(0,'#0088ff');
+    g.addColorStop(1,'#003aca00');
     ctx.globalAlpha = (mobile ? .048 : .012 + .08*x*x) * width / field;
     ctx.fillStyle = g;
     ctx.fillRect(x*width-size,y-size,size*2,size*2);
@@ -81,7 +81,7 @@ function paintWaves() {
   for(let i=0;i<width*2;i++) {
     const x=random(), y=ribbon(x,random())+(random()-.5)*field*.5;
     ctx.globalAlpha=random()*(mobile ? .62 : .1+.7*x);
-    ctx.fillStyle=i%59?'#fdffff':'#c5f700';
+    ctx.fillStyle=i%59?'#46b2ff':'#ff974f';
     ctx.beginPath();
     ctx.arc(x*width,y,.28+random()**5*1.2,0,Math.PI*2);
     ctx.fill();
@@ -113,7 +113,7 @@ function renderSky() {
     const x=star.x*width;
     const y=star.y*height;
     pen.globalAlpha=.42+Math.sin(phase)*.31;
-    pen.fillStyle=star.warm?'#c5f700':'#fdffff';
+    pen.fillStyle=star.warm?'#ff944f':'#7ad8ff';
     pen.beginPath();
     pen.arc(x,y,star.size,0,Math.PI*2);
     pen.fill();
@@ -152,20 +152,20 @@ envelope.addEventListener('click',()=>{
 });
 
 const demo=document.querySelector('.particles iframe');
-let inView=false, ready=false, startDemo;
+const playDemo=document.querySelector('.play-particles');
+let inView=false, ready=false, started=false;
 function syncDemo() {
-  const active=inView && !document.hidden && !motion.matches;
+  const active=started && inView && !document.hidden && !motion.matches;
   if(active && !demo.hasAttribute('src')) demo.src=demo.dataset.src;
   if(ready && location.origin!=='null') demo.contentWindow?.postMessage({portfolioParticlesVisible:active},location.origin);
   demo.hidden=!active || !ready;
+  playDemo.hidden=active && ready;
 }
 new IntersectionObserver(([entry])=>{
-  clearTimeout(startDemo);
-  inView=false;
-  if(entry.isIntersecting && entry.intersectionRatio>=.15) {
-    startDemo=setTimeout(()=>{inView=true;syncDemo()},ready?0:380);
-  } else syncDemo();
+  inView=entry.isIntersecting;
+  syncDemo();
 },{threshold:[0,.15]}).observe(demo.parentElement);
+playDemo.addEventListener('click',()=>{started=true;syncDemo()});
 demo.addEventListener('load',()=>{
   ready=!!demo.contentDocument?.querySelector('canvas[data-ready]');
   syncDemo();

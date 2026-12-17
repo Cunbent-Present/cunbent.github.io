@@ -6,10 +6,10 @@
 <title>Облако частиц — демо</title>
 <style>
 @font-face{font-family:Onest;src:url(assets/onest-variable.ttf) format("truetype");font-weight:100 900;font-display:swap}
-:root{--ink:#24260d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--ink:#0c2c52;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{overflow:hidden;color:#fff;font:400 16px/1.5 Onest,system-ui,sans-serif;background:radial-gradient(ellipse at 48% 24%,#f84d18,#ad1e06 82%)}
+body{overflow:hidden;color:#fff;font:400 16px/1.5 Onest,system-ui,sans-serif;background:radial-gradient(ellipse at 48% 24%,#025d97,#0a1430 82%)}
 #c{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 header{position:absolute;top:0;left:0;right:0;padding:calc(18px + env(safe-area-inset-top,0px)) 22px 0;pointer-events:none}
 h1{font:700 clamp(24px,5vw,52px)/1.05 Onest,sans-serif;margin:0 0 8px;text-shadow:0 3px 24px rgba(5,40,100,.45)}
@@ -23,7 +23,7 @@ html.embedded header{display:none}
 html.embedded #c{touch-action:pan-y}
 html.embedded .bar{flex-wrap:nowrap;overflow-x:auto;padding:8px 12px;bottom:2%;scrollbar-width:thin}
 html.embedded .bar button{padding:9px 12px;font:500 13px Onest,system-ui;white-space:nowrap}
-.bar button[aria-pressed="true"]{background:#c5f700;color:#24260d}
+.bar button[aria-pressed="true"]{background:#ff8039;color:#0a1430}
 @media(max-width:600px){
   html.embedded .bar{flex-wrap:wrap;justify-content:center;gap:6px;padding:6px;bottom:1%}
   html.embedded .bar button{font-size:12px;padding:9px 10px}
@@ -116,7 +116,7 @@ try {renderer=new THREE.WebGLRenderer({canvas:cv,antialias:!mobile,alpha:true})}
 var pr=Math.min(devicePixelRatio,mobile?1:2);renderer.setPixelRatio(pr);
 var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);
 
-var PAL=[[0,.94,.28,.07],[.35,1,.82,.65],[.65,.99,1,1],[1,.77,.97,0]];
+var PAL=[[0,.02,.36,1],[.35,.02,.75,1],[.65,.72,.94,1],[1,1,.49,.18]];
 function ramp(k,o,i){k=Math.max(0,Math.min(1,k));for(var j=0;j<3;j++){var a=PAL[j],b=PAL[j+1];if(k<=b[0]){var f=(k-a[0])/(b[0]-a[0]);o[i]=a[1]+(b[1]-a[1])*f;o[i+1]=a[2]+(b[2]-a[2])*f;o[i+2]=a[3]+(b[3]-a[3])*f;return}}o[i]=PAL[3][1];o[i+1]=PAL[3][2];o[i+2]=PAL[3][3]}
 function mk(){return{p:new Float32Array(NP*3),c:new Float32Array(NP*3)}}
 function gauss(){return Math.random()+Math.random()+Math.random()-1.5}
