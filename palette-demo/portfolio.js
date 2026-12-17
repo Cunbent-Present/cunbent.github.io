@@ -150,25 +150,3 @@ envelope.addEventListener('click',()=>{
   envelope.setAttribute('aria-label',open?'Закрыть письмо':'Открыть письмо');
   letter.inert=!open;
 });
-
-const demo=document.querySelector('.particles iframe');
-const playDemo=document.querySelector('.play-particles');
-let inView=false, ready=false, started=false;
-function syncDemo() {
-  const active=started && inView && !document.hidden && !motion.matches;
-  if(active && !demo.hasAttribute('src')) demo.src=demo.dataset.src;
-  if(ready && location.origin!=='null') demo.contentWindow?.postMessage({portfolioParticlesVisible:active},location.origin);
-  demo.hidden=!active || !ready;
-  playDemo.hidden=active && ready;
-}
-new IntersectionObserver(([entry])=>{
-  inView=entry.isIntersecting;
-  syncDemo();
-},{threshold:[0,.15]}).observe(demo.parentElement);
-playDemo.addEventListener('click',()=>{started=true;syncDemo()});
-demo.addEventListener('load',()=>{
-  ready=!!demo.contentDocument?.querySelector('canvas[data-ready]');
-  syncDemo();
-});
-document.addEventListener('visibilitychange',syncDemo);
-motion.addEventListener('change',syncDemo);

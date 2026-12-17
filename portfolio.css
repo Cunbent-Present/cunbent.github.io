@@ -88,8 +88,6 @@ h3{font-size:clamp(28px,3.6vw,54px)}
 .cover:hover img{transform:scale(1.03)}
 .project h3{margin-top:18px}
 .more{margin-top:30px;color:var(--ice)}
-.particles{position:relative}
-.particles iframe{position:absolute;inset:0;height:100%;width:100%;border:0}
 .skills{display:flex;flex-wrap:wrap;list-style:none;gap:10px;margin-top:32px;padding:0}
 .skills li{padding:9px 17px;font-size:16px;border-radius:32px;border:1px solid #49c5ff65;background:#0a3058a1;color:#ddf5ff}
 #skills{border-top:1px solid var(--line)}
@@ -173,8 +171,6 @@ footer{font-size:15px}
   .discuss{gap:9px}
   .sky.reading #crystals{opacity:.16}
   #crystals{opacity:.78}
-  .particles{aspect-ratio:1.05}
-  .particles img{height:100%;object-fit:cover}
   .project,.project.reverse,.split{grid-template-columns:1fr;gap:30px}
   .reverse .cover{order:0}
   .services{grid-template-columns:1fr}

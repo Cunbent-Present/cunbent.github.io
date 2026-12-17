@@ -88,10 +88,6 @@ h3{font-size:clamp(28px,3.6vw,54px)}
 .cover:hover img{transform:scale(1.03)}
 .project h3{margin-top:18px}
 .more{margin-top:30px;color:var(--ice)}
-.particles{position:relative}
-.particles iframe{position:absolute;inset:0;height:100%;width:100%;border:0}
-.play-particles{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:1;white-space:nowrap;border:1px solid #fdffffaa;border-radius:50px;padding:11px 18px;background:#ff8039;color:#08152e;font-size:15px;font-weight:650;box-shadow:0 8px 30px #001a3966}
-.play-particles[hidden]{display:none}
 .logo-static{display:none}
 .skills{display:flex;flex-wrap:wrap;list-style:none;gap:10px;margin-top:32px;padding:0}
 .skills li{padding:9px 17px;font-size:16px;border-radius:32px;border:1px solid #49c5ff65;background:#0a3058a1;color:#ddf5ff}
@@ -182,8 +178,6 @@ footer{font-size:15px}
   .discuss{gap:9px}
   .sky.reading #crystals{opacity:.16}
   #crystals{opacity:.78}
-  .particles{aspect-ratio:1.05}
-  .particles img{height:100%;object-fit:cover}
   .project,.project.reverse,.split{grid-template-columns:1fr;gap:30px}
   .reverse .cover{order:0}
   .services{grid-template-columns:1fr}
@@ -286,7 +280,6 @@ summary:after{color:#e03a1b}
 #letter p{color:#43627f}
 #letter a{color:#b92e14}
 .discuss,.lead{text-shadow:none}
-.play-particles{background:#e03a1b;color:#fff;border-color:#fff;box-shadow:0 8px 24px #10304f30}
 .logo-static{color:#10304f;text-shadow:6px 6px 0 #4fb0ff,10px 14px 30px #10304f2c}
 .logo-static span{background:#ffae1a}
 @media(max-width:880px){
