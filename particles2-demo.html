@@ -24,8 +24,12 @@ html.embedded #c{touch-action:pan-y}
 html.embedded .bar{flex-wrap:nowrap;overflow-x:auto;padding:8px 12px;bottom:2%;scrollbar-width:thin}
 html.embedded .bar button{padding:9px 12px;font:500 13px Onest,system-ui;white-space:nowrap}
 .bar button[aria-pressed="true"]{background:#ff8039;color:#0a1430}
+@media(max-width:600px){
+  html.embedded .bar{flex-wrap:wrap;justify-content:center;gap:6px;padding:6px;bottom:1%}
+  html.embedded .bar button{font-size:12px;padding:9px 10px}
+}
 </style>
-<script>if(location.search==='?embed')document.documentElement.classList.add('embedded');</script>
+<script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embedded');</script>
 </head>
 <body>
 <canvas id="c" aria-label="Облако частиц, которое волнами меняет форму"></canvas>
@@ -105,7 +109,8 @@ void main(){
 }
 `;
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mobile=innerWidth<800;
-var NP=mobile?2500:14000,NS=6,cv=document.getElementById('c');
+var embedded=document.documentElement.classList.contains('embedded');
+var NP=embedded?(mobile?1850:4800):(mobile?2500:14000),NS=6,cv=document.getElementById('c');
 var renderer;
 try {renderer=new THREE.WebGLRenderer({canvas:cv,antialias:!mobile,alpha:true})} catch(e){return fallback()}
 var pr=Math.min(devicePixelRatio,mobile?1:2);renderer.setPixelRatio(pr);
@@ -188,7 +193,16 @@ if(reduce){autoBtn.setAttribute('aria-pressed','false');autoBtn.textContent='А�
 bar.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;auto=false;autoBtn.setAttribute('aria-pressed',false);autoBtn.textContent='Авто: выкл';if(trans)finish();setShape(+b.dataset.i)});
 autoBtn.addEventListener('click',function(){auto=!auto;autoBtn.setAttribute('aria-pressed',auto);autoBtn.textContent='Авто: '+(auto?'вкл':'выкл');tAuto=0});
 
-function size(){var w=innerWidth||640,h=innerHeight||420;renderer.setSize(w,h,false);cam.aspect=w/h;var th=Math.tan(cam.fov*Math.PI/360);cam.position.z=Math.max(3.6/(th*cam.aspect),3.1/th);cam.updateProjectionMatrix()}
+function size(){
+  var w=innerWidth||640,h=innerHeight||420;
+  renderer.setSize(w,h,false);
+  cam.aspect=w/h;
+  var th=Math.tan(cam.fov*Math.PI/360);
+  var controls=embedded?bar.offsetHeight:0;
+  cam.position.z=Math.max(3.6/(th*cam.aspect),3.1/th*h/Math.max(h*.6,h-controls));
+  if(embedded)cam.setViewOffset(w,h,0,controls*.5,w,h);
+  cam.updateProjectionMatrix();
+}
 addEventListener('resize',size);size();
 
 var ray=new THREE.Raycaster(),nd=new THREE.Vector2(),last=-9999,t=0,pmx=0,pmy=0,nx=0,ny=0,holdT=0,downAt=0;
@@ -204,7 +218,7 @@ addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&ty
 var prev=performance.now(),lastRender=0;
 function frame(){
   if(document.hidden||!visible){prev=performance.now();requestAnimationFrame(frame);return;}
-  var now=performance.now();if(mobile&&now-lastRender<33){requestAnimationFrame(frame);return}lastRender=now;var dt=Math.min((now-prev)/1000,.05);prev=now;
+  var now=performance.now();if((mobile||embedded)&&now-lastRender<33){requestAnimationFrame(frame);return}lastRender=now;var dt=Math.min((now-prev)/1000,.05);prev=now;
   t+=reduce?0:dt;U.time.value=t;
   var act=now-last<2500;U.ms.value+=((act?1:0)-U.ms.value)*.1;U.hold.value+=(holdT-U.hold.value)*.12;
   U.kick.value*=.93;

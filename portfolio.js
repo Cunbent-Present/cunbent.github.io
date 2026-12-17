@@ -16,15 +16,23 @@ document.addEventListener('keydown', event => {
 });
 function updateHeader() {
   header.classList.toggle('solid', scrollY > 16);
+  document.querySelector('.sky').classList.toggle('detail',scrollY>innerHeight*.36);
   document.querySelector('.sky').classList.toggle('reading', scrollY > innerHeight * 1.65);
 }
-addEventListener('scroll', updateHeader, {passive:true});
+const sky=document.querySelector('.sky');
+let resumeSky;
+addEventListener('scroll', ()=>{
+  updateHeader();
+  sky.classList.add('moving');
+  clearTimeout(resumeSky);
+  resumeSky=setTimeout(()=>sky.classList.remove('moving'),160);
+}, {passive:true});
 updateHeader();
 
 const waves = document.querySelector('#waves');
 function paintWaves() {
   const width = waves.clientWidth, height = waves.clientHeight;
-  const density = Math.min(2, devicePixelRatio);
+  const density = Math.min(1.25, devicePixelRatio, 1700/width);
   waves.width = width * density;
   waves.height = height * density;
   const ctx = waves.getContext('2d');
@@ -89,11 +97,11 @@ const stars = Array.from({length:180}, (_,index) => ({
   x:Math.random(), y:Math.random(), phase:Math.random()*Math.PI*2,
   size:.5+Math.random()**3*1.7, warm:index%13===0
 }));
-let width, height, dustFrame, previous=0, elapsed=0;
+let width, height;
 function sizeDust() {
   width=dust.clientWidth;
   height=dust.clientHeight;
-  const density=Math.min(devicePixelRatio,1.5);
+  const density=1;
   dust.width=width*density;
   dust.height=height*density;
   pen.setTransform(density,0,0,density,0,0);
@@ -102,9 +110,9 @@ function sizeDust() {
 function renderSky() {
   pen.clearRect(0,0,width,height);
   for(const star of stars) {
-    const phase=star.phase+elapsed*.77;
-    const x=(star.x*width+elapsed*star.size*7)%width;
-    const y=(star.y*height+height+Math.sin(phase)*14-elapsed*star.size*3%height)%height;
+    const phase=star.phase;
+    const x=star.x*width;
+    const y=star.y*height;
     pen.globalAlpha=.42+Math.sin(phase)*.31;
     pen.fillStyle=star.warm?'#ff944f':'#7ad8ff';
     pen.beginPath();
@@ -113,23 +121,7 @@ function renderSky() {
   }
   pen.globalAlpha=1;
 }
-function animateSky(now) {
-  if(now-previous>=32) {
-    if(previous) elapsed+=Math.min(now-previous,100)/1000;
-    previous=now;
-    renderSky();
-  }
-  dustFrame=requestAnimationFrame(animateSky);
-}
-function syncSky() {
-  cancelAnimationFrame(dustFrame);
-  previous=0;
-  if(!motion.matches && !document.hidden) dustFrame=requestAnimationFrame(animateSky);
-}
 new ResizeObserver(sizeDust).observe(dust);
-motion.addEventListener('change',syncSky);
-document.addEventListener('visibilitychange',syncSky);
-syncSky();
 
 const reveal=new IntersectionObserver(entries=>{
   for(const entry of entries) {
@@ -161,7 +153,7 @@ envelope.addEventListener('click',()=>{
 });
 
 const demo=document.querySelector('.particles iframe');
-let inView=false, ready=false;
+let inView=false, ready=false, startDemo;
 function syncDemo() {
   const active=inView && !document.hidden && !motion.matches;
   if(active && !demo.hasAttribute('src')) demo.src=demo.dataset.src;
@@ -169,9 +161,12 @@ function syncDemo() {
   demo.hidden=!active || !ready;
 }
 new IntersectionObserver(([entry])=>{
-  inView=entry.isIntersecting;
-  syncDemo();
-}).observe(demo.parentElement);
+  clearTimeout(startDemo);
+  inView=false;
+  if(entry.isIntersecting && entry.intersectionRatio>=.15) {
+    startDemo=setTimeout(()=>{inView=true;syncDemo()},ready?0:380);
+  } else syncDemo();
+},{threshold:[0,.15]}).observe(demo.parentElement);
 demo.addEventListener('load',()=>{
   ready=!!demo.contentDocument?.querySelector('canvas[data-ready]');
   syncDemo();
