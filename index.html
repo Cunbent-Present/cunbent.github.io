@@ -193,6 +193,106 @@ html{scroll-padding-top:86px}
 .island-after-dark :is(.hero .btn,.hero .text-link,#env):focus-visible{outline:2px solid #ffdf9c;outline-offset:4px}
 @media(max-width:800px){.island-switch{bottom:0;min-height:44px;font-size:12px}.island-zone:has(.island-switch:not([hidden])){margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.island-switch{transition:none}}
+
+/* Stronger use of the portfolio palette across the page. */
+#sky{
+  background:linear-gradient(180deg,#4fb0ff 0%,#a9dcff 35%,#e4f3ff 73%,#ffe6ba 100%);
+  background-size:100% 300%;
+}
+header{
+  background:rgba(220,241,255,.72);
+  border-bottom:1px solid rgba(91,157,211,.4);
+  backdrop-filter:blur(15px);
+}
+.hero h1{
+  color:#10304f;
+  text-shadow:0 3px 20px #e6f5ff9c;
+}
+.hero-accent{color:#c63119}
+.hero .text-link{font-weight:700}
+.showcase{
+  background:linear-gradient(145deg,#f7fcff 0%,#e9f6ff 63%,#d9eeff 100%);
+  border:1px solid #bbdcf3;
+  box-shadow:0 30px 80px #0b4c8030;
+}
+.showcase .eyebrow{color:#bd351c;font-weight:700}
+.case.featured{border:2px solid #a9d5f3}
+.case.featured .case-copy{background:linear-gradient(155deg,#fff 0%,#e8f5ff 100%)}
+.case.featured .tag{display:inline-block;background:#ffe3da;border-radius:999px;padding:7px 12px;color:#a72b17}
+.case.featured dt{color:#174d7f}
+.mira-case{border:1px solid #b9d8ec}
+.particle-showcase{background:#10304f;color:#fff;border-color:#10304f}
+.particle-showcase .case-copy{background:linear-gradient(100deg,#10304f,#19517c)}
+.particle-showcase .tag{color:#ffca69}
+.particle-showcase p{color:#e0f0ff}
+.process{
+  background:linear-gradient(125deg,#10304f,#194d7a);
+  border:0;
+  border-radius:27px;
+  padding:34px;
+  color:#fff;
+}
+.process h3{color:#fff}
+.process>div p{border-left:3px solid #ffae1a;padding-left:15px;color:#e4f2ff}
+.process strong{color:#ffcb73}
+.process .process-note{color:#d3e9fb}
+#skills{
+  margin:68px clamp(12px,4vw,92px);
+  min-height:0;
+  border-radius:38px;
+  background:radial-gradient(circle at 92% 4%,#3179b9 0%,transparent 38%),linear-gradient(130deg,#10304f,#175585);
+  box-shadow:0 25px 60px #0c477634;
+  color:#fff;
+}
+#skills h2{color:#fff}
+.skills span{
+  background:#e1f2ff;
+  color:#17446a;
+  box-shadow:0 5px 15px #092d501f;
+}
+.skills span:nth-child(4n){background:#ffcf7b;color:#573813}
+#services .card{
+  background:linear-gradient(155deg,#fff,#e9f6ff);
+  border:1px solid #b9d8ef;
+  border-top:5px solid #e03a1b;
+  box-shadow:0 14px 36px #174c7826;
+}
+#services .card:nth-child(2){background:linear-gradient(155deg,#fff,#f2f9ff);border-top-color:#2d83c5}
+#services .card a{
+  align-self:flex-start;
+  border-radius:999px;
+  padding:10px 16px;
+  background:#164d7f;
+  color:#fff;
+  text-decoration:none;
+}
+#services .card:first-child a{background:#c7351c}
+#services .card a:hover{filter:brightness(1.12)}
+.faq{background:#dff1ff;border-radius:36px;margin-block:32px}
+.faq details{border-color:#a8d1ed}
+.faq summary:after{color:#c73720}
+#contact{
+  margin:36px clamp(12px,4vw,92px) 60px;
+  border-radius:38px;
+  background:radial-gradient(circle at 88% 10%,#b4deff 0%,transparent 40%),linear-gradient(150deg,#d9efff,#f4fbff 70%);
+  border:1px solid #badcf4;
+  min-height:0;
+}
+#contact h2{color:#10304f}
+.island-after-dark .hero h1{color:#f3f7ff;text-shadow:0 3px 18px #06172b88}
+.island-after-dark .hero-accent{color:#ffae74}
+.island-after-dark #skills h2{color:#fff}
+.island-after-dark .process h3{color:#fff}
+.island-after-dark #contact h2{color:#10304f}
+.island-after-dark #contact .hint,.island-after-dark #contact .hint a{color:#43627f}
+@media(max-width:800px){
+  .hero h1{color:#10304f;text-shadow:none}
+  #skills{margin:30px 10px;border-radius:27px;padding:48px 20px}
+  .process{padding:25px 21px}
+  .faq{margin:30px 10px;padding:48px 20px;border-radius:27px}
+  #contact{margin:30px 10px 42px;border-radius:27px;padding:50px 20px}
+}
+@media(prefers-reduced-motion:reduce){header{backdrop-filter:none}}
 </style>
 </head>
 <body>
@@ -202,7 +302,7 @@ html{scroll-padding-top:86px}
 <header><b>Александр / cunbent</b><nav><a href="#skills">Навыки</a><a href="#services">Услуги</a><a href="#work">Работы</a><a href="#contact">Контакты</a></nav><a class="header-contact" href="https://t.me/cunbent" target="_blank" rel="noopener">Написать в Telegram</a></header>
 <main>
 <section class="hero"><div class="island-zone"><button type="button" class="island-switch" aria-pressed="false" hidden><span aria-hidden="true">✦</span> Зажечь остров</button></div>
-<h1>Сайты с характером.<br>Сервисы с логикой.</h1>
+<h1>Сайты с <span class="hero-accent">характером.</span><br>Сервисы с логикой.</h1>
 <p>Я Александр. Проектирую интерфейсы, пишу код и довожу сайты до запуска. Мой собственный продукт — «Точка». Ниже покажу, как устроены мои работы.</p>
 <div class="hero-actions"><a class="btn" href="#work">Посмотреть работы</a><a class="text-link" href="#contact">Обсудить проект</a></div>
 </section>
