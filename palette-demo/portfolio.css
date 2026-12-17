@@ -226,7 +226,7 @@ footer{font-size:15px}
 }
 body{background:transparent}
 ::selection{background:#e03a1b;color:white}
-.sky{background:linear-gradient(180deg,#4fb0ff 0%,#a9dcff 28%,#fff1da 62%,#ffcf8f 100%)}
+.sky{background:linear-gradient(180deg,#4fb0ff 0%,#a9dcff 42%,#eff8ff 100%)}
 #waves{opacity:.25}
 .sky.reading #waves{opacity:.12}
 #crystals{opacity:.48}

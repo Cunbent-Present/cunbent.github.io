@@ -72,7 +72,7 @@
   const T=window.THREE;
   const mark=document.querySelector('#monogram');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  if(!T || matchMedia('(max-width:880px)').matches)return;
+  if(!T)return;
   let renderer,view=false,frame,previous=0,t=0;
   mark.hidden=false;
   function init(){

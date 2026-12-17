@@ -81,7 +81,6 @@ h3{font-size:clamp(28px,3.6vw,54px)}
 .section p:not(.eyebrow),details p{color:var(--muted);max-width:55ch;margin-top:16px}
 #services h2{margin-bottom:clamp(40px,5vw,80px);max-width:22ch}
 .more{margin-top:30px;color:var(--ice)}
-.logo-static{display:none}
 .skills{display:flex;flex-wrap:wrap;list-style:none;gap:10px;margin-top:32px;padding:0}
 .skills li{padding:9px 17px;font-size:16px;border-radius:32px;border:1px solid #49c5ff65;background:#0a3058a1;color:#ddf5ff}
 #skills{border-top:1px solid var(--line)}
@@ -144,12 +143,6 @@ details[open] summary:after{content:'−';color:var(--orange)}
 @keyframes swell{from{transform:translate(-4%,4%) rotate(-4deg)}to{transform:translate(4%,-3%) rotate(4deg) scale(1.05)}}
 footer{font-size:15px}
 @media(max-width:880px){
-  #waves{animation:none!important}
-  #crystals canvas{animation:none!important}
-  #crystals canvas:nth-child(2){display:none}
-  #dust{animation:drift 18s ease-in-out infinite alternate}
-  .logo-static{display:grid;place-items:center;position:relative;width:210px;height:200px;margin:20px auto 0;font-size:175px;line-height:1;font-weight:800;letter-spacing:-.1em;color:#66d0ff;text-shadow:6px 6px 0 #ff8039,10px 14px 30px #04142f}
-  .logo-static span{position:absolute;width:50px;height:24px;background:#ff8039;top:89px;left:114px;transform:skew(-13deg);border-radius:4px}
   :root{--head:68px;font-size:16px}
   .wrap{width:90%}
   .brand{font-size:23px;gap:7px}
@@ -211,70 +204,3 @@ footer{font-size:15px}
   .services a{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
-
-/* Светлая палитра первого портфолио. */
-:root{
-  --navy:#a9dcff;
-  --electric:#4fb0ff;
-  --ice:#e03a1b;
-  --orange:#e03a1b;
-  --line:#10304f26;
-  --muted:#43627f;
-  color-scheme:light;
-  background:#a9dcff;
-  color:#10304f;
-}
-body{background:transparent}
-::selection{background:#e03a1b;color:white}
-.sky{background:linear-gradient(180deg,#4fb0ff 0%,#a9dcff 28%,#fff1da 62%,#ffcf8f 100%)}
-#waves{opacity:.25}
-.sky.reading #waves{opacity:.12}
-#crystals{opacity:.48}
-.sky.reading #crystals{opacity:.16}
-#dust{opacity:.55}
-.sky.reading #dust{opacity:.25}
-header.solid,header.open{background:#eff8fff2}
-nav{color:#10304f}
-nav a:hover,.discuss:hover,.more:hover,footer a:hover{color:#b92e14}
-.brand i{border-color:#10304f;border-right-color:transparent}
-.brand i:after{background:#e03a1b}
-.outline{border-color:#10304f70}
-.outline:hover{border-color:#e03a1b;color:#b92e14}
-h1,h2,h3,summary{color:#10304f}
-h1 span{color:#10304f}
-em{color:#b92e14}
-.lead,.eyebrow{color:#10304f}
-.eyebrow:before{background:#e03a1b}
-.eyebrow span{color:#e03a1b}
-.primary{background:#e03a1b;color:#fff;box-shadow:0 8px 28px #b92e1430}
-.primary:hover{background:#c92f13;color:#fff}
-.discuss .arrow{color:#e03a1b}
-.section p:not(.eyebrow),details p{color:#43627f}
-.more,#services p a{color:#b92e14}
-.skills li{background:#ffffffe8;border-color:#4fb0ff8c;color:#10304f}
-.band{background:#eff8ff88}
-.services a{background:#fffffff0;border-color:#10304f26;box-shadow:0 10px 28px #10304f14}
-.services a:hover{border-color:#e03a1b}
-.services .arrow{color:#e03a1b}
-.steps{border-color:#4fb0ff}
-.steps li::before{background:#4fb0ff;box-shadow:0 0 0 4px #4fb0ff30}
-.steps li:last-child::before{background:#e03a1b;box-shadow:0 0 0 4px #e03a1b30}
-.section .bio:not(.eyebrow){color:#10304f}
-.section .alias:not(.eyebrow){color:#b92e14}
-details{border-color:#10304f29}
-summary:after{color:#e03a1b}
-.end{background:linear-gradient(0deg,#fff1da88,transparent 80%)}
-.mail{background:#b92e14;box-shadow:0 24px 65px #10304f29}
-.envelope:before{background:linear-gradient(160deg,#ff9a6c,#ff6a3d)}
-.envelope:after{background:conic-gradient(from 58deg at 50% 58%,#e03a1b,#b92e14 24%,#f24d2b 25%,#f24d2b 43%,#c92f13 44%,#e03a1b)}
-.envelope span{background:#ffae1a;color:#10304f}
-#letter{background:#fff;color:#10304f}
-#letter p{color:#43627f}
-#letter a{color:#b92e14}
-.discuss,.lead{text-shadow:none}
-.logo-static{color:#10304f;text-shadow:6px 6px 0 #4fb0ff,10px 14px 30px #10304f2c}
-.logo-static span{background:#ffae1a}
-@media(max-width:880px){
-  nav{background:#eff8ff}
-  .toggle:before,.toggle:after{background:#10304f}
-}
