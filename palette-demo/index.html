@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f42902">
+  <title>Александр / cunbent — сайты, веб-сервисы и Telegram-боты</title>
+  <meta name="description" content="Портфолио Александра cunbent. Проектирую интерфейсы, разрабатываю сайты и Telegram-ботов. Мой собственный сервис — «Точка».">
+  <meta property="og:title" content="Александр / cunbent — веб-разработчик">
+  <meta property="og:description" content="От дизайна до запуска. Проекты, интерактивное 3D и условия работы.">
+  <meta property="og:type" content="website">
+  <link rel="preload" href="assets/onest-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="portfolio.css?v=citrus1">
+  <script defer src="portfolio.js?v=citrus1"></script>
+  <script defer src="assets/three-r128.min.js"></script>
+  <script defer src="crystals.js?v=citrus1"></script>
+</head>
+<body id="top">
+  <div class="sky" aria-hidden="true">
+    <canvas id="waves"></canvas>
+    <div id="crystals"><canvas></canvas><canvas></canvas><canvas></canvas></div>
+    <canvas id="dust"></canvas>
+  </div>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Cunbent, в начало"><i aria-hidden="true"></i>cunbent</a>
+      <nav id="menu" aria-label="Навигация">
+        <a href="#work">Работы</a><a href="#skills">Навыки</a><a href="#services">Услуги</a><a href="#process">Этапы</a><a href="#faq">Вопросы</a>
+      </nav>
+      <a class="outline" href="#contact">Связаться <span class="arrow"></span></a>
+      <button class="toggle" aria-label="Меню" aria-expanded="false" aria-controls="menu"></button>
+    </div>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="headline">
+      <div class="intro">
+        <h1 id="headline">Сайты с&nbsp;характером.<br><span>Сервисы с&nbsp;логикой.</span></h1>
+        <p class="lead">Я Александр. Проектирую интерфейсы, пишу код и довожу сайты до запуска. Мой собственный продукт — «Точка».</p>
+        <div class="actions">
+          <a class="primary" href="#work">Посмотреть работы <span class="arrow down"></span></a>
+          <a class="discuss" href="#contact">Обсудить проект <span class="arrow"></span></a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="work">
+      <h2>Работы, которые можно <em>рассмотреть</em></h2>
+      <article class="project">
+        <a class="cover" href="assets/tochka-mobile-cards.jpg" target="_blank" rel="noopener"><img src="assets/tochka-mobile-cards.jpg" width="1152" height="768" alt="Открыть крупнее две мобильные карточки организаций в «Точке»" loading="lazy"></a>
+        <div>
+          <p class="eyebrow">Собственный сервис</p>
+          <h3>Точка</h3>
+          <p>На карте можно найти организации без сайта, посмотреть контакты и сохранить подходящие компании в блокнот.</p>
+          <p>Я собрал поиск, статусы, шаблоны сообщений и оплату подписки. На телефоне все действия доступны прямо в карточке организации.</p>
+          <a class="more" href="https://tochka-klient.ru/" target="_blank" rel="noopener">Открыть «Точку» <span class="arrow"></span></a>
+        </div>
+      </article>
+      <article class="project reverse">
+        <a class="cover" href="https://tochka-klient.ru/mira/" target="_blank" rel="noopener"><img src="assets/mira-preview.webp" width="1200" height="800" alt="Демонстрационный сайт студии MIRA" loading="lazy"></a>
+        <div>
+          <p class="eyebrow">Демонстрационный сайт</p>
+          <h3>MIRA</h3>
+          <p>Концепт сайта для вымышленной студии красоты. Хотел передать атмосферу студии и помочь посетителю выбрать услугу с телефона.</p>
+          <p>Разработал адаптивные страницы с описаниями услуг и интерактивной графикой.</p>
+          <a class="more" href="https://tochka-klient.ru/mira/" target="_blank" rel="noopener">Посмотреть демо <span class="arrow"></span></a>
+        </div>
+      </article>
+      <article class="project">
+        <div class="cover particles">
+          <img src="assets/particles-preview.webp" width="1200" height="800" alt="Галактика из частиц" loading="lazy">
+          <iframe title="Интерактивное облако частиц" data-src="particles2-demo.html?embed&amp;v=citrus1" hidden></iframe>
+        </div>
+        <div>
+          <p class="eyebrow">3D и WebGL</p>
+          <h3>Облако частиц</h3>
+          <p>Выберите форму и посмотрите, как галактика превращается в светящуюся сферу или складывается в надпись. Частицы реагируют на движение курсора.</p>
+          <a class="more" href="particles2-demo.html" target="_blank" rel="noopener">Открыть на весь экран <span class="arrow"></span></a>
+        </div>
+      </article>
+    </section>
+    <section id="skills" class="wrap section split">
+      <div><h2>Что я <em>умею</em></h2><p class="alias">Александр / cunbent</p>
+        <canvas id="monogram" hidden aria-hidden="true"></canvas>
+      </div>
+      <div>
+        <p class="bio">В собственном сервисе «Точка» я прошёл весь путь от первой карты до платной подписки.</p>
+        <ul class="skills">
+          <li>Сайты на заказ</li><li>Телеграм-боты</li><li>Лендинги</li><li>Веб-приложения</li>
+          <li>3D и WebGL</li><li>Three.js</li><li>Дизайн интерфейсов</li>
+          <li>Приложения для телефона и ПК</li><li>Карты и данные</li><li>Приём оплаты и подписки</li>
+        </ul>
+      </div>
+    </section>
+    <section id="services" class="band"><div class="wrap section">
+      <h2>Что можно <em>заказать</em></h2>
+      <div class="services">
+        <a href="https://t.me/cunbent" target="_blank" rel="noopener">
+          <h3>Сайт</h3><p>Лендинг или сайт компании с каталогом услуг, формами заявок и мобильной версией. Помогу выбрать нужные страницы и функции.</p>
+          <span class="more">Заказать сайт <span class="arrow"></span></span>
+        </a>
+        <a href="https://t.me/cunbent" target="_blank" rel="noopener">
+          <h3>Telegram-бот</h3><p>Бот под вашу задачу. Принимает заявки, отвечает на частые вопросы и делает рассылки.</p>
+          <span class="more">Заказать бота <span class="arrow"></span></span>
+        </a>
+        <a href="https://t.me/cunbent" target="_blank" rel="noopener">
+          <h3>Веб-приложение</h3><p>Личный кабинет или сервис с поиском, картами, оплатой и подпиской. Так я сделал «Точку».</p>
+          <span class="more">Обсудить задачу <span class="arrow"></span></span>
+        </a>
+      </div>
+      <p>Цену и сроки назову после обсуждения задачи. Если нужна другая услуга, <a href="https://t.me/cunbent">напишите мне в Telegram</a>. Если не возьмусь, так и скажу.</p>
+    </div></section>
+    <section id="process" class="wrap section split">
+      <h2>Как пройдёт <em>работа</em></h2>
+      <div>
+        <ol class="steps">
+          <li><h3>Обсудим задачу</h3><p>Согласуем объём, цену, срок и условия оплаты до начала работы.</p></li>
+          <li><h3>Покажу макет</h3><p>Соберу структуру и первый экран, чтобы вы оценили направление.</p></li>
+          <li><h3>Разработаю</h3><p>Сделаю согласованные страницы и функции, покажу промежуточный результат.</p></li>
+          <li><h3>Запустим</h3><p>Проверю мобильный вид и ссылки, помогу с размещением и передам результат.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section id="faq" class="wrap section split">
+      <h2>Частые <em>вопросы</em></h2>
+      <div class="questions"><details><summary>Сколько стоит и когда будет готово?</summary><p>Это зависит от страниц, дизайна и функций. После короткого обсуждения задачи назову цену и срок до начала работы.</p></details><details><summary>Нужна ли предоплата?</summary><p>Обычно нет: оплата после выполнения и согласования работы. Для крупного проекта можем заранее согласовать небольшую частичную предоплату.</p></details><details><summary>Можно ли изменить задачу по ходу работы?</summary><p>Да. Обсудим изменение и, если оно влияет на объём работы, заранее согласуем новую цену и срок.</p></details><details><summary>Что будет после запуска?</summary><p>В течение месяца после сдачи исправляю ошибки в согласованных функциях. Дальнейшая поддержка и новые функции обсуждаются отдельно.</p></details><details><summary>Кто оформляет домен и хостинг?</summary><p>Обсудим это перед началом работы и решим, кому удобнее оформить сервисы. Доступы и расходы согласуем заранее.</p></details></div>
+    </section>
+    <section class="end" id="contact"><div class="wrap section split">
+      <div>
+      <h2>Есть задача? <em>Откройте письмо</em></h2>
+      <p>Расскажите, что хотите сделать. Я отвечу сам и сориентирую по срокам и стоимости.</p>
+      <div class="actions"><a class="primary" href="https://t.me/cunbent" target="_blank" rel="noopener">Написать в Telegram <span class="arrow"></span></a><a class="discuss" href="https://www.instagram.com/cunbent/" target="_blank" rel="noopener">Instagram <span class="arrow"></span></a></div>
+      </div>
+      <div class="mail">
+        <button class="envelope" type="button" aria-expanded="false" aria-controls="letter" aria-label="Открыть письмо"><span>c</span></button>
+        <div id="letter" inert>
+          <h3>Привет, я cunbent</h3>
+          <p>Расскажите о своей идее. Отвечу сам.</p>
+          <a href="https://t.me/cunbent" target="_blank" rel="noopener">Telegram ↗</a>
+          <a href="https://www.instagram.com/cunbent/" target="_blank" rel="noopener">Instagram ↗</a>
+        </div>
+      </div>
+    </div></section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top"><i></i>cunbent</a><a href="#top">Наверх ↑</a></footer>
+</body>
+</html>
