@@ -16,6 +16,7 @@ document.addEventListener('keydown', event => {
 });
 function updateHeader() {
   header.classList.toggle('solid', scrollY > 16);
+  document.querySelector('.sky').classList.toggle('reading', scrollY > innerHeight * 1.65);
 }
 addEventListener('scroll', updateHeader, {passive:true});
 updateHeader();
@@ -80,3 +81,100 @@ function paintWaves() {
   }
 }
 new ResizeObserver(paintWaves).observe(waves);
+
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const dust = document.querySelector('#dust');
+const pen = dust.getContext('2d');
+const stars = Array.from({length:180}, (_,index) => ({
+  x:Math.random(), y:Math.random(), phase:Math.random()*Math.PI*2,
+  size:.5+Math.random()**3*1.7, warm:index%13===0
+}));
+let width, height, dustFrame, previous=0, elapsed=0;
+function sizeDust() {
+  width=dust.clientWidth;
+  height=dust.clientHeight;
+  const density=Math.min(devicePixelRatio,1.5);
+  dust.width=width*density;
+  dust.height=height*density;
+  pen.setTransform(density,0,0,density,0,0);
+  renderSky();
+}
+function renderSky() {
+  pen.clearRect(0,0,width,height);
+  for(const star of stars) {
+    const phase=star.phase+elapsed*.77;
+    const x=(star.x*width+elapsed*star.size*7)%width;
+    const y=(star.y*height+height+Math.sin(phase)*14-elapsed*star.size*3%height)%height;
+    pen.globalAlpha=.42+Math.sin(phase)*.31;
+    pen.fillStyle=star.warm?'#ff944f':'#7ad8ff';
+    pen.beginPath();
+    pen.arc(x,y,star.size,0,Math.PI*2);
+    pen.fill();
+  }
+  pen.globalAlpha=1;
+}
+function animateSky(now) {
+  if(now-previous>=32) {
+    if(previous) elapsed+=Math.min(now-previous,100)/1000;
+    previous=now;
+    renderSky();
+  }
+  dustFrame=requestAnimationFrame(animateSky);
+}
+function syncSky() {
+  cancelAnimationFrame(dustFrame);
+  previous=0;
+  if(!motion.matches && !document.hidden) dustFrame=requestAnimationFrame(animateSky);
+}
+new ResizeObserver(sizeDust).observe(dust);
+motion.addEventListener('change',syncSky);
+document.addEventListener('visibilitychange',syncSky);
+syncSky();
+
+const reveal=new IntersectionObserver(entries=>{
+  for(const entry of entries) {
+    if(!entry.isIntersecting) continue;
+    entry.target.classList.add('revealed');
+    reveal.unobserve(entry.target);
+  }
+});
+document.querySelectorAll('.section h2,.project,.skills,.steps li,.services a').forEach(node=>reveal.observe(node));
+
+for(const card of document.querySelectorAll('.services a')) {
+  card.addEventListener('pointermove',event=>{
+    if(motion.matches || event.pointerType!=='mouse') return;
+    const bounds=card.getBoundingClientRect();
+    const x=(event.clientX-bounds.left)/bounds.width-.5;
+    const y=(event.clientY-bounds.top)/bounds.height-.5;
+    card.style.transform='rotateY('+x*10+'deg) rotateX('+-y*9+'deg) translateZ(8px)';
+  });
+  card.addEventListener('pointerleave',()=>card.style.removeProperty('transform'));
+}
+
+const envelope=document.querySelector('.envelope');
+const letter=document.querySelector('#letter');
+envelope.addEventListener('click',()=>{
+  const open=envelope.parentElement.classList.toggle('open');
+  envelope.setAttribute('aria-expanded',String(open));
+  envelope.setAttribute('aria-label',open?'Закрыть письмо':'Открыть письмо');
+  letter.inert=!open;
+});
+
+const demo=document.querySelector('.particles iframe');
+let inView=false, ready=false;
+function syncDemo() {
+  const active=inView && !document.hidden && !motion.matches;
+  if(active && !demo.hasAttribute('src')) demo.src=demo.dataset.src;
+  if(ready && location.origin!=='null') demo.contentWindow?.postMessage({portfolioParticlesVisible:active},location.origin);
+  demo.hidden=!active || !ready;
+}
+new IntersectionObserver(([entry])=>{
+  inView=entry.isIntersecting;
+  syncDemo();
+}).observe(demo.parentElement);
+demo.addEventListener('load',()=>{
+  ready=!!demo.contentDocument?.querySelector('canvas[data-ready]');
+  syncDemo();
+});
+document.addEventListener('visibilitychange',syncDemo);
+motion.addEventListener('change',syncDemo);
