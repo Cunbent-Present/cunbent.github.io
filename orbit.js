@@ -151,6 +151,7 @@
     const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
     const smooth=x=>clamp(x)**2*(3-2*clamp(x));
     let frame=0,last=0,yaw=0,pitch=0,drag=null,range=0,progress=0,target=0,section=-1;
+    let hoverX=0,hoverY=0,aimX=0,aimY=0;
     let w=0,h=0,quality=1,slow=0,fast=0;
     const rail=$('.rail nav');
     function schedule(){
@@ -197,12 +198,15 @@
       const dt=clamp(gap,1,48);
       const remaining=target-progress;
       progress=calm.matches||Math.abs(remaining)<.001?target:progress+remaining*(1-Math.exp(-dt/80));
+      const hoverEase=1-Math.exp(-dt/110);
+      hoverX+=(aimX-hoverX)*hoverEase;
+      hoverY+=(aimY-hoverY)*hoverEase;
       const open=smooth(progress), zoom=smooth((progress-1.10)/.90);
       const slide=smooth((progress-1)/.70);
       const closeup=progress>=1.70;
       const angle=.677-.29*open+.72*zoom;
-      tilt.rotation.x=clamp(angle+pitch,.22,1.42);
-      model.rotation.y=yaw-.29*(1-open);
+      tilt.rotation.x=clamp(angle+pitch+hoverY,.22,1.42);
+      model.rotation.y=yaw+hoverX-.29*(1-open);
       model.position.y=-.86-1.53*open+.12*zoom;
       cap.rotation.y=-.51+open+.8*slide;
       // Exit the frame vertically, including at steep viewing angles.
@@ -224,7 +228,7 @@
       rail.style.setProperty('--progress',String((1+progress)/3));
       updateUI(Math.round(progress));
       renderer.render(scene,camera);
-      if(progress!==target)schedule();
+      if(progress!==target||Math.abs(hoverX-aimX)>.0005||Math.abs(hoverY-aimY)>.0005)schedule();
     }
     function go(step){
       if(range)window.scrollTo({top:range*step/2,behavior:'instant'});
@@ -235,7 +239,7 @@
     }
     stops.forEach((b,i)=>b.onclick=()=>go(i));
     $('#split').onclick=()=>go(section===0?1:0);
-    $('#reset').onclick=()=>{pitch=yaw=0;schedule()};
+    $('#reset').onclick=()=>{pitch=yaw=hoverX=hoverY=aimX=aimY=0;schedule()};
     const finishes=material.uniforms.palette.value;
     const colors=[[.86,.90,.97],[.26,.29,.36],[.12,.41,.9]];
     const choices=[...document.querySelectorAll('.finish')];
@@ -255,8 +259,21 @@
       canvas.setPointerCapture(e.pointerId);drag=e;
     });
     canvas.addEventListener('lostpointercapture',()=>drag=null);
+    canvas.addEventListener('pointerleave',()=>{
+      if(drag)return;
+      aimX=aimY=0;schedule();
+    });
     canvas.addEventListener('pointermove',e=>{
-      if(e.pointerId!==drag?.pointerId)return;
+      if(!drag){
+        if(e.pointerType==='mouse'&&!calm.matches){
+          const box=canvas.getBoundingClientRect();
+          aimX=((e.clientX-box.left)/box.width-.5)*.32;
+          aimY=((e.clientY-box.top)/box.height-.5)*.18;
+          schedule();
+        }
+        return;
+      }
+      if(e.pointerId!==drag.pointerId)return;
       rotate((e.clientX-drag.clientX)*.011,e.pointerType==='touch'?0:(e.clientY-drag.clientY)*.006);
       drag=e;
     });

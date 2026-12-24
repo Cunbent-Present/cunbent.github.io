@@ -45,9 +45,11 @@ figure:before{background:linear-gradient(#b7daff13 1px,transparent 1px),linear-g
 figure:after{inset:5% 0;margin:auto;height:min(45vw,90%);aspect-ratio:1;border:1px solid #a4d6ff29;border-radius:50%;box-shadow:0 0 0 34px #95cfff03,0 0 0 35px #95cfff0c}
 canvas,#fallback{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 canvas:active{cursor:grabbing}
-#fallback{object-fit:contain;cursor:default}
+#fallback{object-fit:contain;cursor:default;pointer-events:none}
 [hidden]{display:none!important}
 figcaption{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;color:#bacbdc;font-size:14px;display:flex;align-items:center;gap:9px;pointer-events:none}
+.hint-touch{display:none}
+@media(pointer:coarse){.hint-touch{display:inline}.hint-mouse{display:none}}
 #reset{position:absolute;bottom:0;right:0;border:1px solid var(--line);border-radius:50%;width:44px;height:44px}
 #reset:hover{background:#ffffff15}
 footer{height:78px;border-top:1px solid var(--line);font-size:11px}
@@ -148,8 +150,8 @@ canvas,#fallback{position:absolute;top:0;height:calc(100% - 40px);touch-action:p
  </div>
  <figure>
   <canvas tabindex="0" aria-label="Модель Orbit. Вращайте перетаскиванием или клавишами со стрелками."></canvas>
-  <img id="fallback" src="assets/orbit.webp" alt="Серебристый регулятор с рифлёной ручкой">
-  <figcaption><svg viewBox="0 0 24 24"><path d="M8 6C-3 8 0 17 12 17s15-9 4-11M9 13l4 4-4 4"/></svg>Потяните, чтобы вращать</figcaption>
+  <img id="fallback" hidden draggable="false" src="assets/orbit.webp" alt="Серебристый регулятор с рифлёной ручкой">
+  <figcaption><svg viewBox="0 0 24 24"><path d="M8 6C-3 8 0 17 12 17s15-9 4-11M9 13l4 4-4 4"/></svg><span class="hint-mouse">Ведите курсором или потяните</span><span class="hint-touch">Потяните, чтобы вращать</span></figcaption>
   <button id="reset" aria-label="Вернуть исходный ракурс" title="Вернуть исходный ракурс"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
  </figure>
  <div class="controls">
