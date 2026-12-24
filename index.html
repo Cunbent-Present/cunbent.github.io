@@ -510,6 +510,21 @@ dialog .sample {border:var(--border);border-radius:18px;overflow:hidden;margin-t
  .contact p{margin-left:0}
  .contact .actions{align-items:flex-start}
 }
+.contact .actions{flex-wrap:wrap}
+.contact .mail{min-height:44px;gap:10px;user-select:text}
+.mail svg{width:1.3em;height:1.3em;fill:none;stroke:var(--ice);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:850px){
+  .contact .actions{flex-direction:column;gap:12px}
+}
+.services-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative}
+.services-intro .outline{flex:none;margin-top:17px}
+@media(max-width:670px){
+  .services-intro{display:block}
+  .services-intro .outline{margin:22px 0 0}
+}
+@media(min-width:821px) and (max-width:950px){
+  .bar nav{font-size:14px;gap:15px}
+}
 </style>
 </head>
 <body id="top">
@@ -519,6 +534,7 @@ dialog .sample {border:var(--border);border-radius:18px;overflow:hidden;margin-t
     <a class="brand" href="#top" aria-label="Cunbent, в начало"><i aria-hidden="true"></i>cunbent</a>
     <nav id="menu" aria-label="Разделы портфолио">
       <a href="#services">Услуги</a>
+      <a href="builder.html">Конструктор</a>
       <a href="#about">Обо мне</a>
       <a href="#process">Этапы</a>
       <a href="#faq">Вопросы</a>
@@ -534,7 +550,7 @@ dialog .sample {border:var(--border);border-radius:18px;overflow:hidden;margin-t
         <h1 id="headline">Делаю сайты,<br><span>которые продают.</span></h1>
         <p>Проектирую интерфейс, пишу код и довожу проект до запуска. Сайты, сервисы, боты и интерактивная графика.</p>
         <div class="actions">
-          <a class="primary" href="https://t.me/cunbent" target="_blank" rel="noopener">Обсудить проект <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
+          <a class="primary" href="#contact">Обсудить проект <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.5 13.5 12 21l7.5-7.5"/></svg></a>
           <a class="secondary" href="#services">Мои услуги <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.5 13.5 12 21l7.5-7.5"/></svg></a>
         </div>
       </div>
@@ -543,7 +559,10 @@ dialog .sample {border:var(--border);border-radius:18px;overflow:hidden;margin-t
   <section class="works wrap" id="services" aria-labelledby="services-title">
     <p class="section-kicker">УСЛУГИ / 01—03</p>
     <h2 id="services-title">Что я делаю</h2>
-    <p class="section-note">Откройте пример и проверьте, как работает интерфейс.</p>
+    <div class="services-intro">
+      <p class="section-note">Откройте пример и проверьте, как работает интерфейс.</p>
+      <a class="outline" href="builder.html">Собрать свой сайт <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
+    </div>
     <div class="grid">
       <article class="w w-site">
         <div class="art mountain" aria-hidden="true">
@@ -601,6 +620,7 @@ dialog .sample {border:var(--border);border-radius:18px;overflow:hidden;margin-t
       <p>Напишите, что нужно сделать и для кого. Я предложу первый шаг, срок и стоимость после обсуждения.</p>
       <div class="actions">
         <a class="primary" href="https://t.me/cunbent" target="_blank" rel="noopener">Написать в Telegram <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
+        <a class="secondary mail" href="mailto:fasted904@gmail.com" aria-label="Написать на почту fasted904@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>fasted904@gmail.com</a>
         <a class="secondary" href="https://www.instagram.com/cunbent/" target="_blank" rel="noopener">Instagram <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
       </div>
     </div>

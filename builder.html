@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конструктор сайта · cunbent</title>
+  <meta name="description" content="Выберите сферу, стиль, цвет и разделы. Посмотрите макет своего сайта и обсудите проект с cunbent.">
+  <link rel="stylesheet" href="builder.css">
+  <script defer src="builder.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+    <symbol id="desktop" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="index.html"><i></i>cunbent</a>
+    <a class="back" href="index.html#services"><svg><use href="#arrow"/></svg>К портфолио</a>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>Соберите свой сайт<span>.</span></h1>
+      <button id="clear" title="Сбросить настройки" aria-label="Сбросить настройки"><svg><use href="#reset"/></svg><span>Сбросить</span></button>
+    </div>
+    <div class="layout">
+      <aside aria-label="Настройки сайта">
+        <label>Сфера бизнеса<select id="niche">
+          <option value="villa">Архитектура</option>
+          <option value="cafe">Кофейня</option>
+          <option value="flowers">Цветочная студия</option>
+          <option value="car">Автодетейлинг</option>
+          <option value="orbit">Магазин техники</option>
+        </select></label>
+        <label>Название<input type="text" id="name" maxlength="36" placeholder="Название компании" autocomplete="off"></label>
+        <fieldset><legend>Стиль</legend>
+          <div class="styles">
+            <label><input type="radio" name="style" value="classic" checked><span><b>Аа</b>Классика</span></label>
+            <label><input type="radio" name="style" value="clean"><span><b>Аа</b>Минимал</span></label>
+            <label><input type="radio" name="style" value="bold"><span><b>Аа</b>Акцент</span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Цвет акцента</legend>
+          <div id="colors"><label class="custom" title="Свой цвет"><input type="color" id="custom" aria-label="Свой цвет"></label></div>
+        </fieldset>
+        <fieldset><legend>Разделы сайта</legend>
+          <div id="features">
+            <label><span id="offerLabel">Услуги</span><input type="checkbox" value="offers" checked></label>
+            <label>Форма заявки<input type="checkbox" value="request" checked></label>
+            <label>Частые вопросы<input type="checkbox" value="questions"></label>
+          </div>
+        </fieldset>
+        <button id="discuss" class="primary">Обсудить проект <svg><use href="#arrow"/></svg></button>
+      </aside>
+      <div class="viewer">
+        <div class="tools">
+          <span>Предпросмотр</span>
+          <div id="device" role="group" aria-label="Размер макета">
+            <button aria-label="Компьютер" title="Компьютер" aria-pressed="true"><svg><use href="#desktop"/></svg></button>
+            <button aria-label="Телефон" title="Телефон" aria-pressed="false"><svg><use href="#phone"/></svg></button>
+          </div>
+          <button id="open" title="Развернуть" aria-label="Развернуть макет"><svg><use href="#expand"/></svg></button>
+        </div>
+        <div class="stage">
+          <div id="screen">
+            <article id="site" tabindex="0" aria-label="Интерактивный макет сайта">
+              <div class="cover">
+                <img alt="" id="photo">
+                <div class="topline">
+                  <button class="wordmark" data-to="start"><svg viewBox="0 0 32 32"><path id="mark"/></svg><strong></strong></button>
+                  <nav aria-label="Разделы макета"></nav>
+                  <button id="menu" aria-label="Меню макета" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+                </div>
+                <div class="message">
+                  <small></small>
+                  <h2></h2>
+                  <p></p>
+                  <div id="action"></div>
+                </div>
+              </div>
+              <section id="offers"><h3></h3><div></div></section>
+              <section id="questions"><h3>Частые вопросы</h3><div></div></section>
+              <section id="request">
+                <h3></h3>
+                <form>
+                  <label>Что вас интересует?<select id="service"></select></label>
+                  <button class="cta">Попробовать заявку <svg><use href="#arrow"/></svg></button>
+                </form>
+                <p role="status">Демо формы. Данные никуда не отправляются.</p>
+              </section>
+              <footer><span>Демонстрационный макет</span><button data-to="start">Наверх ↑</button></footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <dialog id="large" aria-label="Макет на весь экран">
+    <button class="exit" aria-label="Закрыть макет"><svg><use href="#close"/></svg></button>
+  </dialog>
+  <dialog id="brief" aria-labelledby="briefTitle">
+    <button class="exit" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+    <h2 id="briefTitle">Ваш проект</h2>
+    <p>Выберите Telegram или почту. Перед отправкой можно дополнить сообщение.</p>
+    <textarea id="summary" rows="7" aria-label="Описание проекта" readonly></textarea>
+    <button id="clipboard"><svg><use href="#copy"/></svg><span aria-live="polite">Скопировать текст</span></button>
+    <a id="briefTelegram" class="primary" target="_blank" rel="noopener noreferrer">Открыть Telegram <svg><use href="#arrow"/></svg></a>
+    <a id="briefMail" href="mailto:fasted904@gmail.com" aria-label="Написать на почту fasted904@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>fasted904@gmail.com</a>
+  </dialog>
+</body>
+</html>
