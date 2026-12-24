@@ -134,10 +134,10 @@ body::before {
 #bg { display:block; width:100%; height:100% }
 #scene:not(.live)::before {
   content:""; position:absolute; inset:0;
-  background:url(assets/bands-wide.webp) center / 100% 100% no-repeat;
+  background:url(assets/bands-wide.webp?v=grid) center / 100% 100% no-repeat;
 }
 @media (max-aspect-ratio: 19/20) {
-  #scene:not(.live)::before { background-image:url(assets/bands-tall.webp) }
+  #scene:not(.live)::before { background-image:url(assets/bands-tall.webp?v=grid) }
 }
 @media (prefers-reduced-motion:no-preference) {
   #scene:not(.live)::before {
@@ -524,6 +524,7 @@ dialog .sample {border:var(--border);border-radius:18px;overflow:hidden;margin-t
   .contact .actions{flex-direction:column;gap:12px}
 }
 .services-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative}
+.works :is(.section-note,.section-kicker,h2){text-shadow:0 1px 4px #02070e,0 2px 12px #02070e}
 .services-intro .outline{flex:none;margin-top:17px}
 @media(max-width:670px){
   .services-intro{display:block}
@@ -819,8 +820,7 @@ void main(){
   screen.x/=camera.x;
   gl_Position = vec4(screen, distanceToEye*1.05-.6, distanceToEye);
 }`;
-  const derivatives=gl && gl.getExtension('OES_standard_derivatives');
-  const fragment = (derivatives ? '#extension GL_OES_standard_derivatives : enable\n' : '') + `precision highp float;
+  const fragment = `precision highp float;
 uniform vec4 motion;
 varying vec3 normal;
 varying vec3 position;
@@ -828,7 +828,7 @@ varying vec4 surface;
 
 float light(float distanceFromStrip,float width) {
   float x=distanceFromStrip/width;
-  #ifdef GL_OES_standard_derivatives
+  #ifdef HAS_DERIVATIVES
   float blur = clamp(fwidth(x)*.35,0.,12.);
   float scale = sqrt(1.+blur*blur);
   return scale/(scale*scale+x*x);
@@ -912,8 +912,7 @@ void main(){
   }
 
   // Two rolling surfaces share one grid. The camera travels between them.
-  function createWaves() {
-    if (!derivatives) return null;
+  function createWaves(header) {
     const waveVertex = `
 precision highp float;
 attribute vec3 grid;
@@ -944,15 +943,19 @@ void main() {
   field = vec4(worldX, z, wave, depth);
   lightData = vec3(.5+.5*cos(a), sin(b), side);
 }`;
-    const waveFragment = `#extension GL_OES_standard_derivatives : enable
+    const waveFragment = header + `
 precision highp float;
 uniform vec4 motion;
 uniform vec2 viewport;
 varying vec4 field;
 varying vec3 lightData;
 
-float line(float u,float pixels) {
+float line(float u,float pixels,float spacing) {
+  #ifdef HAS_DERIVATIVES
   float stepSize=max(.00001,fwidth(u));
+  #else
+  float stepSize=max(.00001,spacing*2.*field.w/viewport.y);
+  #endif
   float distance=abs(fract(u+.5)-.5)/stepSize;
   return (1.-smoothstep(.0,pixels,distance))*(1.-smoothstep(.30,.9,stepSize));
 }
@@ -965,9 +968,9 @@ void main() {
   float surface=lightData.z;
   float travel=z*.34+x*.17+surface*.7+motion.x*.19;
   float pulse=pow(.5+.5*cos(travel*3.6),14.);
-  float sweep=line(6.*z,1.18);
-  float crossLine=line(6.*x,1.);
-  float thread=line(1.2*z,1.45);
+  float sweep=line(6.*z,1.18,6.*field.w);
+  float crossLine=line(6.*x,1.,6.);
+  float thread=line(1.2*z,1.45,1.2*field.w);
   float lamp=.26+.74*lightData.x;
   float gleam=.18+.72*peak+.44*pulse;
   float central=smoothstep(.14,.38,length(uv*vec2(.64,1.)));
@@ -1014,9 +1017,12 @@ void main() {
   }
 
   function createSculpture() {
-    const program=compileProgram(vertex,fragment);
+    // Extensions must be requested on the active context, also after restoration.
+    const shaderHeader=gl.getExtension('OES_standard_derivatives')
+      ? '#extension GL_OES_standard_derivatives : enable\n#define HAS_DERIVATIVES\n' : '';
+    const program=compileProgram(vertex,shaderHeader+fragment);
     if (!program) return null;
-    const waves=createWaves();
+    const waves=createWaves(shaderHeader);
     gl.enable(gl.DEPTH_TEST);
     const points=[], indices=[];
     const turns=innerWidth<700?244:336, sides=28;
@@ -1128,8 +1134,7 @@ void main() {
       scene.style.setProperty('--turn',Math.sin(progress*6)*3+'deg');
     }
     if (!reduced) {
-      title.style.transform='scale('+(1+.26*enter)+')';
-      title.style.opacity=1-smooth(.05,.99,enter);
+      title.style.transform='scale('+(1+.055*enter)+')';
       const narrow=innerWidth<=820;
       cards.forEach((card,i)=>{
         const start=cardTops[i]-scrollY;
@@ -1140,7 +1145,7 @@ void main() {
       });
       const behindCards=open*(1-smooth(.58,.82,progress));
       const behindText=smooth(1.,1.23,progress);
-      scene.style.opacity=1-.78*behindCards-.48*behindText;
+      scene.style.opacity=1-.38*behindCards-.28*behindText;
     }
     if (render) {
       render(reduced?0:clock,reduced?0:progress,enter,open,end,x,y);
