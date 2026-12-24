@@ -450,6 +450,66 @@ dialog .sample {border:var(--border);border-radius:18px;overflow:hidden;margin-t
  .scenery {min-height:118px}
 }
 @media(max-width:350px){.bubble {font-size:12px}.w h3{font-size:16px}}
+/* A quieter editorial layout around the interactive work. */
+.art-label{position:absolute;z-index:2;top:17px;left:18px;color:#ecf5ff;font:700 10px/1.3 Manrope,Arial,sans-serif;letter-spacing:.14em;text-shadow:0 1px 8px #09111c}
+.chat::after,.dial::after{display:none}
+.chat{background:radial-gradient(ellipse at 43% 45%,#213e58,#101b28 78%)}
+.dial{background:radial-gradient(ellipse at 50% 50%,#243a4f,#0b1521 80%)}
+.stage{height:116svh}
+.works{display:block;min-height:0;padding-block:clamp(76px,10svh,130px)}
+.works::before{background:radial-gradient(ellipse at 60% 38%,#050e1bbd,transparent 65%)}
+.section-kicker{position:relative;color:var(--ice);font:600 12px/1.4 Manrope,Arial,sans-serif;letter-spacing:.18em;margin-bottom:18px}
+.section-note{position:relative;max-width:38ch;color:var(--muted);font-size:clamp(16px,1.2vw,19px);line-height:1.5;margin-top:17px}
+.grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(260px,1fr));gap:20px;margin-top:40px}
+.w{border-radius:10px;border:1px solid #9ab7ce45;background:#09111cfa;box-shadow:none;transition:border-color .2s,background-color .2s}
+.w:is(:focus-within,:hover){border-color:#9bd8ffaf;box-shadow:none;background:#0b1724}
+.w .art{border-bottom:1px solid #c2dcf331}
+.w-site{grid-column:1;grid-row:1/3}
+.w-site .art{height:clamp(300px,36vw,500px)}
+.w-site h3{font-size:clamp(23px,2vw,31px)}
+.w-site p{max-width:42ch}
+.w-bot,.w-3d{display:grid;grid-template-columns:39% minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:20px;align-items:start}
+.w-bot .art,.w-3d .art{grid-column:1;grid-row:1/4;height:auto;min-height:100%;margin:calc(-1 * var(--pad)) 0 calc(-1 * var(--pad)) calc(-1 * var(--pad));border:0;border-right:1px solid #c2dcf331}
+.w-bot h3,.w-3d h3{font-size:clamp(18px,1.5vw,23px);line-height:1.24}
+.w-bot p,.w-3d p{font-size:clamp(14px,1.05vw,17px);margin:10px 0 16px}
+.w-bot .more,.w-3d .more{font-size:14px;gap:8px}
+.w-bot .bubble{font-size:clamp(10px,.87vw,14px);white-space:nowrap}
+.w-bot .done{transform:translateX(-18%)}
+.w-bot .reply{transform:translateX(9%)}
+.w-3d .art img{height:100%;width:105%}
+.chat::after,.dial::after{opacity:.35}
+.more::after{inset:0}
+.about{width:min(65%,760px);border-radius:8px;background:#09111bea;border-color:#91b5d545;box-shadow:none}
+.about h2{color:var(--text)}
+.steps,.questions{border-radius:8px;background:#09111bea;border-color:#91b5d545;box-shadow:none}
+.steps li::before{width:6px;height:6px;left:1px;box-shadow:none}
+.steps li:not(:last-child)::after{left:3px}
+.contact{border-radius:8px;background:#09111bec;box-shadow:none}
+.intro p{max-width:46ch}
+@media(max-width:1000px){
+ .grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .w-site{grid-column:1/-1;grid-row:auto}
+ .w-site .art{height:clamp(300px,42vw,470px)}
+ .w-bot,.w-3d{display:flex;flex-direction:column;min-height:430px}
+ .w-bot .art,.w-3d .art{width:calc(100% + 2 * var(--pad));height:210px;min-height:0;margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--pad);border:0;border-bottom:1px solid #c2dcf331}
+ .w-bot .bubble{font-size:13px}
+ .w-bot .done{transform:translateX(-34%)}.w-bot .reply{transform:translateX(22%)}
+ .w-bot p,.w-3d p{font-size:16px}
+}
+@media(max-width:620px){
+ .works{padding-block:68px 76px}
+ .grid{grid-template-columns:1fr;gap:16px;margin-top:30px}
+ .w-site{grid-column:auto}
+ .w{min-height:0;border-radius:8px}
+ .w-site .art,.w-bot .art,.w-3d .art{height:clamp(160px,50vw,230px)}
+ .w-bot,.w-3d{min-height:0}
+ .w h3,.w-site h3{font-size:clamp(18px,5vw,23px)}
+ .w p,.w-bot p,.w-3d p{font-size:15px;line-height:1.47}
+ .about{width:100%}
+ .contact{text-align:left}
+ .contact p{margin-left:0}
+ .contact .actions{align-items:flex-start}
+}
 </style>
 </head>
 <body id="top">
@@ -472,7 +532,7 @@ dialog .sample {border:var(--border);border-radius:18px;overflow:hidden;margin-t
     <div class="view">
       <div class="intro">
         <h1 id="headline">Делаю сайты,<br><span>которые продают.</span></h1>
-        <p>Создаю сайты, приложения, ботов<br class="wide"> и интерактивные проекты — от идеи до запуска.</p>
+        <p>Проектирую интерфейс, пишу код и довожу проект до запуска. Сайты, сервисы, боты и интерактивная графика.</p>
         <div class="actions">
           <a class="primary" href="https://t.me/cunbent" target="_blank" rel="noopener">Обсудить проект <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
           <a class="secondary" href="#services">Мои услуги <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.5 13.5 12 21l7.5-7.5"/></svg></a>
@@ -481,41 +541,44 @@ dialog .sample {border:var(--border);border-radius:18px;overflow:hidden;margin-t
     </div>
   </section>
   <section class="works wrap" id="services" aria-labelledby="services-title">
+    <p class="section-kicker">УСЛУГИ / 01—03</p>
     <h2 id="services-title">Что я делаю</h2>
+    <p class="section-note">Откройте пример и проверьте, как работает интерфейс.</p>
     <div class="grid">
-      <article class="w">
+      <article class="w w-site">
         <div class="art mountain" aria-hidden="true">
+          <small class="art-label">КОНЦЕПТ / САЙТ ТУРОВ</small>
           <b>ALTAI</b><span>Путешествия по Алтаю</span>
         </div>
         <h3>Сайты и интерфейсы</h3>
-        <p>Делаю сайты, где клиент может сравнить варианты, выбрать услугу и оставить заявку.</p>
+        <p>Структура, дизайн и разработка. В демо посетитель выбирает маршрут под свободные дни.</p>
         <button class="more" aria-controls="detail0" aria-haspopup="dialog">Подобрать тур в демо <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></button>
       </article>
-      <article class="w">
+      <article class="w w-bot">
         <div class="art chat" aria-hidden="true">
+          <small class="art-label">ДЕМО / ЗАПИСЬ</small>
           <div class="bubble">Когда вам удобно?</div>
           <div class="bubble reply">Завтра в 15:30 <svg viewBox="0 0 20 12"><path d="m1 6 4 4L14 1M9 9l1 1 9-9"/></svg></div>
           <div class="bubble done"><i>✓</i> Вы записаны</div>
         </div>
         <h3>Приложения и боты</h3>
-        <p>Создаю веб-сервисы и Telegram-ботов для записи, приёма оплаты и напоминаний.</p>
+        <p>Запись, заявки и рабочие сценарии. Попробуйте путь клиента в демо бота.</p>
         <button class="more" aria-controls="detail1" aria-haspopup="dialog">Попробовать запись <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></button>
       </article>
-      <article class="w">
-        <div class="art dial" aria-hidden="true"><img src="assets/orbit.webp" alt="" width="900" height="900"></div>
+      <article class="w w-3d">
+        <div class="art dial" aria-hidden="true"><small class="art-label">ОРИГИНАЛЬНАЯ 3D-МОДЕЛЬ</small><img src="assets/orbit.webp" alt="" width="900" height="900"></div>
         <h3>3D, карты и данные</h3>
-        <p>Собираю карты с поиском и 3D-модели товаров, которые можно поворачивать и разбирать.</p>
+        <p>Детали можно изучить самому. Orbit вращается и раскрывается при прокрутке.</p>
         <a class="more" href="orbit.html">Покрутить Orbit в 3D <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
       </article>
     </div>
   </section>
-  <div class="strip" aria-hidden="true"><span class="run">CUNBENT ✦ CUNBENT ✦ CUNBENT ✦ CUNBENT ✦ </span></div>
   <section id="about" class="wrap">
     <article class="about glass">
       <h2>Обо мне</h2>
-      <p class="lead">Я — <strong>cunbent</strong>.</p>
-      <p>Сам проектирую интерфейсы и пишу код. Со мной можно начать с идеи. Вместе разберём, что важно вашему клиенту и как ему проще записаться, заказать услугу или оплатить покупку.</p>
-      <p>Делаю сайты, ботов и приложения для телефона и компьютера. Подключаю карты, платежи и подписки. Для интерактивной графики использую Three.js и WebGL.</p>
+      <p class="lead">Один человек отвечает за дизайн, код и запуск.</p>
+      <p>Я проектирую экраны и собираю работающий продукт. Начинаю со сценария клиента — что ему нужно узнать, выбрать и сделать на сайте.</p>
+      <p>Работаю с сайтами, веб-сервисами и Telegram-ботами. Подключаю карты, оплату и подписки. Для 3D-графики использую Three.js и WebGL.</p>
       <a class="secondary" href="#process">Как я работаю <svg class="arrow down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.5 13.5 12 21l7.5-7.5"/></svg></a>
     </article>
   </section>
@@ -534,8 +597,8 @@ dialog .sample {border:var(--border);border-radius:18px;overflow:hidden;margin-t
   </section>
   <section id="contact" class="wrap">
     <div class="contact glass">
-      <h2>Обсудим проект?</h2>
-      <p>Расскажите, что хотите сделать. Я отвечу сам и сориентирую по срокам и стоимости.</p>
+      <h2>Расскажите о задаче.</h2>
+      <p>Напишите, что нужно сделать и для кого. Я предложу первый шаг, срок и стоимость после обсуждения.</p>
       <div class="actions">
         <a class="primary" href="https://t.me/cunbent" target="_blank" rel="noopener">Написать в Telegram <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
         <a class="secondary" href="https://www.instagram.com/cunbent/" target="_blank" rel="noopener">Instagram <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6.5 5H19v12.5"/></svg></a>
