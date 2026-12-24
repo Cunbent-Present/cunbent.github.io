@@ -130,7 +130,22 @@ body::before {
   background:radial-gradient(ellipse at 74% 84%,#102030,transparent 44%),
              radial-gradient(ellipse at 18% 14%,#19212a,#070a0f 46%,#020306 74%);
 }
-#bg { position:fixed; inset:0; width:100%; height:100%; pointer-events:none }
+#scene { position:fixed; inset:0; overflow:hidden; pointer-events:none }
+#bg { display:block; width:100%; height:100% }
+#scene:not(.live)::before {
+  content:""; position:absolute; inset:0;
+  background:url(assets/bands-wide.webp) center / 100% 100% no-repeat;
+}
+@media (max-aspect-ratio: 19/20) {
+  #scene:not(.live)::before { background-image:url(assets/bands-tall.webp) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #scene:not(.live)::before {
+    transform:scale(1.08) rotate(var(--turn,0deg));
+    animation:drift 9s ease-in-out infinite alternate;
+  }
+  @keyframes drift { to { scale:1.045; translate:0 1.8% } }
+}
 main,footer { position:relative }
 a { text-decoration:none; color:inherit }
 button { font:inherit; border:0; color:inherit; background:none; cursor:pointer }
@@ -328,17 +343,6 @@ html:has(dialog[open]) { overflow:hidden }
   * { animation:none!important; transition:none!important }
   .stage,.view { height:auto; min-height:100svh; position:relative }
 }
-.no-webgl::after {
- content:""; position:fixed; pointer-events:none; top:50%; left:50%;
- width:96vw; height:76svh; transform:translate(-50%,-50%) rotate(var(--turn,0deg));
- border-radius:49% 51% 36% 64% / 55% 30% 70% 45%;
- box-shadow:0 0 0 2px #a6cdea,0 0 0 8px #28333f,0 0 0 11px #ccc,
-            0 0 0 16px #113553,0 0 0 18px #74c7ff,0 0 36px 24px #42648677;
-}
-@media(prefers-reduced-motion:no-preference){
- .no-webgl::after { animation:bend 6s ease-in-out infinite alternate }
- @keyframes bend { to{border-radius:30% 70% 59% 41% / 37% 62% 38% 63%} }
-}
 
 
 /* Typography */
@@ -531,7 +535,7 @@ dialog .sample {border:var(--border);border-radius:18px;overflow:hidden;margin-t
 </style>
 </head>
 <body id="top">
-<canvas id="bg" aria-hidden="true"></canvas>
+<div id="scene" aria-hidden="true"><canvas id="bg"></canvas></div>
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Cunbent, в начало"><i aria-hidden="true"></i>cunbent</a>
@@ -664,6 +668,7 @@ dialog .sample {border:var(--border);border-radius:18px;overflow:hidden;margin-t
 <script>
 (() => {
   const canvas = document.querySelector('#bg');
+  const scene = document.querySelector('#scene');
   const stage = document.querySelector('.stage');
   const view = document.querySelector('.view');
   const title = document.querySelector('.intro');
@@ -1066,30 +1071,19 @@ void main() {
   }
   const mix=(a,b,t)=>a+(b-a)*t;
   let render=null;
-  function setFallback() {
-    document.body.classList.toggle('no-webgl', !render);
+  function showPoster() {
+    render = null;
+    scene.classList.remove('live');
   }
-  // Let the browser paint the page before compiling the background shaders.
   function startBackground() {
-    gl = canvas.getContext('webgl',{alpha:true, antialias:true, premultipliedAlpha:true});
-    render = gl && createSculpture();
-    setFallback();
-    schedule();
-  }
-  if (window.PerformanceObserver?.supportedEntryTypes?.includes('paint')) {
-    // Embedded views may omit paint entries.
-    const timeout = setTimeout(start, 1600);
-    function start() {
-      clearTimeout(timeout);
-      observer.disconnect();
-      startBackground();
+    try {
+      gl = canvas.getContext('webgl',{alpha:true, antialias:true, premultipliedAlpha:true});
+      render = gl && createSculpture();
+    } catch (error) {
+      console.warn('WebGL unavailable', error);
+      showPoster();
     }
-    const observer = new PerformanceObserver(list => {
-      if (list.getEntriesByName('first-contentful-paint').length) start();
-    });
-    observer.observe({type:'paint', buffered:true});
-  } else {
-    requestAnimationFrame(() => requestAnimationFrame(startBackground));
+    schedule();
   }
   let aimX=0,aimY=0,x=0,y=0,previous=0,clock=0;
   let frameId=0,scrollRange,stageRange,serviceStart,aboutStart,cardTops;
@@ -1101,8 +1095,8 @@ void main() {
   function resize() {
     const width=canvas.clientWidth, height=canvas.clientHeight;
     const scale=Math.min(window.devicePixelRatio||1,2,Math.max(1,Math.sqrt(3500000/(width*height))));
-    canvas.width=Math.round(width*scale);
-    canvas.height=Math.round(height*scale);
+    if (canvas.width!==Math.round(width*scale)) canvas.width=Math.round(width*scale);
+    if (canvas.height!==Math.round(height*scale)) canvas.height=Math.round(height*scale);
     scrollRange=Math.max(1,document.documentElement.scrollHeight-innerHeight);
     stageRange=Math.max(1,stage.offsetHeight-view.offsetHeight+view.offsetHeight*.5);
     serviceStart=sectionTop(works);
@@ -1131,7 +1125,7 @@ void main() {
     const end=smooth(.79,.955,progress);
     header.classList.toggle('solid',scrollY>32);
     if (!reduced && !render) {
-      document.body.style.setProperty('--turn',progress*245+'deg');
+      scene.style.setProperty('--turn',Math.sin(progress*6)*3+'deg');
     }
     if (!reduced) {
       title.style.transform='scale('+(1+.26*enter)+')';
@@ -1146,9 +1140,14 @@ void main() {
       });
       const behindCards=open*(1-smooth(.58,.82,progress));
       const behindText=smooth(1.,1.23,progress);
-      canvas.style.opacity=1-.78*behindCards-.48*behindText;
+      scene.style.opacity=1-.78*behindCards-.48*behindText;
     }
-    if (render) render(reduced?0:clock,reduced?0:progress,enter,open,end,x,y);
+    if (render) {
+      render(reduced?0:clock,reduced?0:progress,enter,open,end,x,y);
+      if (!scene.classList.contains('live') && !gl.isContextLost() && gl.drawingBufferWidth && gl.drawingBufferHeight) {
+        scene.classList.add('live');
+      }
+    }
     if (!reduced && render && !document.querySelector('dialog[open]')) schedule();
   }
   addEventListener('pointermove',event=>{
@@ -1156,18 +1155,19 @@ void main() {
     aimX=event.clientX/innerWidth-.5;
     aimY=.5-event.clientY/innerHeight;
   },{passive:true});
-  canvas.addEventListener('webglcontextlost',event=>{ event.preventDefault();render=null;setFallback(); });
-  canvas.addEventListener('webglcontextrestored',()=>{render=createSculpture();setFallback();resize()});
+  canvas.addEventListener('webglcontextlost',event=>{ event.preventDefault();showPoster();schedule(); });
+  canvas.addEventListener('webglcontextrestored',startBackground);
   addEventListener('resize',resize);
   addEventListener('scroll',()=>{if(!render || calm.matches) schedule()},{passive:true});
   document.addEventListener('visibilitychange',schedule);
   calm.addEventListener('change',()=>{
-    for(const item of [title,works,canvas,...cards]) item.removeAttribute('style');
+    for(const item of [title,works,scene,...cards]) item.removeAttribute('style');
     resize();
   });
   new ResizeObserver(resize).observe(document.body);
   document.fonts.ready.then(resize);
   resize();
+  startBackground();
 })();
 </script>
 </body>
