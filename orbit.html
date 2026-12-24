@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d14">
+<title>Orbit — интерактивная 3D-модель · cunbent</title>
+<style>
+@font-face{font-family:Onest;src:url(assets/onest-variable.ttf)}
+*{box-sizing:border-box;margin:0}
+body{background:#080c12;color:#f5f8ff;font:16px Onest,Arial,sans-serif;--accent:#9cdaff;--line:#c1e5ff30}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 72% 36%,#25394f 0%,#101925 34%,transparent 66%);z-index:-1}
+header,footer,main{width:min(89%,1510px);margin:auto}
+header,footer,.row,.back,button,.logo{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line)}
+a{color:inherit;text-decoration:none}
+.logo{font-size:24px;letter-spacing:-1px;font-weight:720;gap:12px}
+.logo i{border:5px solid;border-right-color:transparent;transform:skew(-16deg);border-radius:32%;width:28px;height:23px;position:relative}
+.logo i:before{content:'';width:10px;height:5px;position:absolute;top:4px;left:12px;background:var(--accent)}
+.back{gap:10px;font-size:15px}
+.back:hover{color:var(--accent)}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+main{min-height:calc(100svh - 164px);display:grid;grid-template-columns:35% 65%;grid-template-rows:1fr 1fr;align-items:center;padding:38px 0}
+.copy{align-self:end;position:relative;z-index:1;pointer-events:none}
+.tag,footer,.caption{font:12px/1.5 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#b7c6d8}
+.tag{color:var(--accent);display:flex;align-items:center;gap:12px}
+.tag:before{content:'';width:30px;height:1px;background:currentColor}
+h1{font-size:clamp(85px,10.7vw,184px);font-weight:510;line-height:1;letter-spacing:-.084em;margin:18px 0 19px -.05em}
+h1 span{color:var(--accent)}
+p{max-width:310px;font-size:clamp(18px,1.55vw,25px);color:#cedaea;line-height:1.38;letter-spacing:-.022em;text-wrap:balance}
+.controls{align-self:start;margin-top:44px}
+.row{gap:16px;margin:14px 0 36px}
+button{cursor:pointer;border:0;background:none;color:inherit;font:inherit;justify-content:center;padding:0}
+:focus-visible{outline:2px solid #87cbff;outline-offset:6px}
+.finish{border-radius:100%;width:37px;aspect-ratio:1;background:linear-gradient(135deg,var(--a),var(--b) 42%,var(--a) 94%);border:1px solid #fff5;box-shadow:inset 0 1px 0 #ffffff7d}
+.finish[aria-pressed=true]{outline:1.5px solid white;outline-offset:4px}
+.finish:focus-visible{outline:3px dashed var(--accent)}
+.finish:hover{filter:brightness(1.2)}
+#color{margin-left:5px;font-size:15px}
+#split{border-radius:44px;gap:14px;color:#051325;background:linear-gradient(110deg,#cdf2ff,#7fc9ff);height:57px;font-weight:620;padding:0 26px}
+#split:hover{filter:brightness(1.09)}
+figure{position:relative;grid-column:2;grid-row:1/3;height:clamp(520px,calc(100svh - 240px),830px);isolation:isolate}
+figure:before,figure:after{content:'';position:absolute;inset:0;z-index:-1}
+figure:before{background:linear-gradient(#b7daff13 1px,transparent 1px),linear-gradient(90deg,#b7daff13 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse,black 12%,transparent 71%)}
+figure:after{inset:5% 0;margin:auto;height:min(45vw,90%);aspect-ratio:1;border:1px solid #a4d6ff29;border-radius:50%;box-shadow:0 0 0 34px #95cfff03,0 0 0 35px #95cfff0c}
+canvas,#fallback{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#fallback{object-fit:contain;cursor:default}
+[hidden]{display:none!important}
+figcaption{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;color:#bacbdc;font-size:14px;display:flex;align-items:center;gap:9px;pointer-events:none}
+#reset{position:absolute;bottom:0;right:0;border:1px solid var(--line);border-radius:50%;width:44px;height:44px}
+#reset:hover{background:#ffffff15}
+footer{height:78px;border-top:1px solid var(--line);font-size:11px}
+#layers{margin-top:20px;color:#bdd3e9;font-size:15px;line-height:1.65}
+@media(max-width:800px){
+ header{height:68px}.logo{font-size:21px}.back{font-size:14px}
+ main{display:flex;flex-direction:column;gap:0;min-height:calc(100svh - 126px);padding:30px 0;justify-content:center}
+ .copy,.controls{align-self:stretch}.copy{display:grid;grid-template-columns:auto 1fr;column-gap:6vw;align-items:center}.tag{grid-column:1/-1;font-size:10px}
+ h1{font-size:min(17vw,106px);margin:12px 0 0}p{font-size:clamp(14px,3.8vw,20px);margin-top:14px;max-width:16em}
+ figure{width:100%;height:clamp(310px,45svh,560px);margin:4px 0 24px}
+ figure:after{height:min(71vw,82%)}
+ .controls{margin:0}.row{margin:12px 0 22px}.caption{font-size:10px}
+ #reset{height:38px;width:38px;bottom:-7px}figcaption{font-size:12px;gap:6px}
+ #split{width:100%;height:52px}footer{height:58px;font-size:9px;letter-spacing:.04em}
+}
+@media(max-width:375px){.back{font-size:12px}.logo{font-size:18px}figcaption{left:43%}.copy{column-gap:4vw}p{font-size:13px}}
+/* The sticky stage follows native scrolling, including on a touch screen. */
+body{--bar:clamp(58px,9svh,86px);--rail:clamp(70px,11svh,98px)}
+.viewer{height:100svh;position:sticky;top:0;display:grid;grid-template-rows:var(--bar) minmax(0,1fr) var(--rail)}
+.scroll{height:260svh}
+header,footer{height:var(--bar)}
+main{min-height:0;height:100%;padding:0;grid-template-rows:1fr 1fr}
+figure{height:95%;min-width:0;margin:0;display:grid;place-items:center}
+figure:after{height:auto;width:min(44vw,64svh);max-width:85%;inset:0}
+canvas,#fallback{position:absolute;top:0;height:calc(100% - 40px);touch-action:pan-y pinch-zoom}
+.controls{margin-top:clamp(20px,4svh,44px)}
+.row{margin:12px 0 clamp(18px,3svh,34px)}
+.rail{width:min(89%,1510px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.rail nav{flex:1;display:flex;position:relative;border-top:1px solid var(--line)}
+.rail nav:before{position:absolute;content:"";top:-1px;left:0;height:2px;width:100%;transform-origin:left;transform:scaleX(var(--progress,.3333));background:var(--accent)}
+.rail button{flex:1;justify-content:flex-start;font-size:16px;color:#9cabbc;gap:14px;height:58px}
+.rail button span{font:12px monospace;letter-spacing:.06em}
+.rail button[aria-current=step],.rail button:hover{color:white}
+.rail button[aria-current=step] span,.rail svg{color:var(--accent)}
+.hint{display:flex;align-items:center;gap:8px;color:#afbed1;font-size:14px}
+#description{min-height:3.9em}
+.static .scroll{height:auto}.static .viewer{height:auto;min-height:90svh;grid-template-rows:var(--bar) 1fr}
+.static figure{height:50svh}
+@media(max-width:800px){
+ body{--bar:clamp(52px,8svh,70px);--rail:clamp(66px,10svh,84px)}
+ main{display:grid;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:14px 0 5px}
+ .copy{grid-row:1}.controls{grid-row:3;margin:0}
+ figure{grid-column:1;grid-row:2;height:100%}
+ figure:after{width:min(70vw,38svh)}
+ #description{min-height:3.8em;font-size:clamp(13px,3.6vw,19px)}
+ .rail{gap:0}.rail button{font-size:clamp(12px,3.4vw,16px);gap:6px;height:46px}
+ .rail button span{font-size:11px}
+ .rail button:nth-child(2){justify-content:center}.rail button:last-child{justify-content:end}
+ .hint{display:none}
+ #reset{bottom:0}
+ figcaption{bottom:9px}
+ .row{margin:10px 0 16px}
+ #split{height:48px}
+ .finish{width:34px}
+ .caption{display:none}
+}
+@media(max-height:700px){
+ h1{font-size:min(12vw,13svh);margin:6px 0}
+ .controls{margin-top:12px}.row{margin:6px 0 14px}
+ #split{height:43px}.tag{font-size:10px}
+}
+@media(max-height:600px) and (min-aspect-ratio: 6/5){
+ body{--bar:45px;--rail:50px}
+ main{display:grid;grid-template-columns:38% 62%;grid-template-rows:1fr 1fr;gap:0;padding:0}
+ .copy,.controls{display:block;grid-column:1}.controls{grid-row:2;align-self:start;margin-top:8px}.copy{align-self:end}
+ .tag,.caption,.hint,figcaption{display:none}
+ h1{font-size:12svh}
+ #description{font-size:14px;margin-top:3px;max-width:none;min-height:2.8em}
+ figure:after{width:min(40vw,60svh)}
+ figure{grid-row:1/3;grid-column:2}
+ canvas{height:100%}.finish{width:24px}.row{gap:12px}
+ #split{height:36px;font-size:14px}
+ .rail button{height:40px}
+ #color{font-size:12px;margin:0}
+}
+@media(max-height:520px) and (max-aspect-ratio:6/5){
+ .viewer{height:auto;min-height:100svh;position:relative}
+ .scroll{height:auto}figure{height:290px}
+}
+@media(prefers-reduced-motion:reduce){.scroll{height:auto}.hint{display:none}}
+@media(max-height:650px) and (max-width:540px) and (orientation:portrait){
+ .controls{margin:0}.copy .tag{display:none}
+ main{gap:2px;padding:5px 0}
+ .finish{width:30px}.row{margin:6px 0 12px}
+ .copy h1{font-size:14vw}.copy p{margin:0}
+}
+</style>
+<div class="scroll"><div class="viewer">
+<header>
+ <a class="logo" href="index.html"><i></i>cunbent</a>
+ <a class="back" href="index.html#services"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>К услугам</a>
+</header>
+<main>
+ <div class="copy">
+  <div class="tag">3D-конфигуратор</div>
+  <h1>Orbit<span>.</span></h1>
+  <p id="description" aria-live="polite">Настольный регулятор громкости</p>
+ </div>
+ <figure>
+  <canvas tabindex="0" aria-label="Модель Orbit. Вращайте перетаскиванием или клавишами со стрелками."></canvas>
+  <img id="fallback" src="assets/orbit.webp" alt="Серебристый регулятор с рифлёной ручкой">
+  <figcaption><svg viewBox="0 0 24 24"><path d="M8 6C-3 8 0 17 12 17s15-9 4-11M9 13l4 4-4 4"/></svg>Потяните, чтобы вращать</figcaption>
+  <button id="reset" aria-label="Вернуть исходный ракурс" title="Вернуть исходный ракурс"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
+ </figure>
+ <div class="controls">
+  <div class="caption">Цвет корпуса</div>
+  <div class="row">
+   <button class="finish" style="--a:#687684;--b:#f8fcff" aria-label="Серебро" aria-pressed="true"></button>
+   <button class="finish" style="--a:#10131a;--b:#59606d" aria-label="Графит" aria-pressed="false"></button>
+   <button class="finish" style="--a:#143780;--b:#68acff" aria-label="Кобальт" aria-pressed="false"></button>
+   <span id="color" aria-live="polite">Серебро</span>
+  </div>
+  <button id="split" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg><span>Разобрать</span></button>
+ </div>
+</main>
+<div class="rail">
+ <nav aria-label="Ракурсы модели">
+  <button aria-current="step"><span>01</span>Корпус</button>
+  <button><span>02</span>Разборка</button>
+  <button><span>03</span>Плата</button>
+ </nav>
+ <div class="hint">Листайте вниз <svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></div>
+</div>
+</div></div>
+<footer><span>Orbit · Демо</span><a class="back" href="https://t.me/cunbent" target="_blank" rel="noopener">Обсудить 3D-проект <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer>
+<script src="assets/three-r128.min.js"></script>
+<script src="assets/orbit-model.js"></script>
+<script src="orbit.js"></script>
+</html>
